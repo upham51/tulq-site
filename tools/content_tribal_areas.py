@@ -321,7 +321,7 @@ def _area_page(area: dict) -> Page:
         title=f"{name} Area IHS Nurse Advice Line | TULQ",
         description=(
             f"Nurse advice line coverage for IHS facilities and tribal health programs "
-            f"in the {name} Area. Native-owned, RN-answered, 24/7. Talk to our team."
+            f"in the {name} Area. Answered live by RNs, 24/7. Talk to our team."
         ),
         eyebrow=f"{name} Area",
         h1=f"Nurse advice line coverage in the <em>{name} Area.</em>",
