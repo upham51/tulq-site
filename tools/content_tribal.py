@@ -33,7 +33,7 @@ def pillar_tribal_ihs() -> Page:
         title="IHS Nurse Advice Line for Tribal Health | TULQ",
         description=(
             "A 24/7 nurse advice line for IHS service units, 638 tribal health programs, "
-            "and Urban Indian Organizations. Native-owned and RN-answered. Talk to us."
+            "and Urban Indian Organizations. Answered live by licensed RNs. Talk to us."
         ),
         eyebrow="Tribal health &amp; IHS",
         h1="A nurse line built for <em>Indian Country.</em>",
@@ -195,7 +195,7 @@ def pillar_tribal_ihs() -> Page:
       </table>
     </div>
 
-    <h2>Native-owned, and why that is a procurement fact</h2>
+    <h2>Ownership, and why it is a procurement fact</h2>
 
     <p>TULQ is wholly owned by Michael Chavez Ross, an enrolled citizen of the
     Snoqualmie Indian Tribe. That is a statement about the company's structure, and
@@ -689,8 +689,8 @@ def pillar_contracting_officers() -> Page:
     Enterprise. That is not a criticism of the contracting officers involved; it is the documented, correct outcome when market research does not surface a
     capable Indian enterprise at a fair and reasonable price.</p>
 
-    <p>It is also the gap TULQ was built to close. A credentialed, RN-led, Native-owned
-    enterprise that actually answers Sources Sought notices removes the justification
+    <p>It is also the gap TULQ was built to close. A credentialed, RN-led company,
+    eligible as an Indian Economic Enterprise, that actually answers Sources Sought notices removes the justification
     for deviating from the preference.</p>
 
     {faq_block(qa)}
