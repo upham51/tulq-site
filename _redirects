@@ -1,4 +1,12 @@
-# Cloudflare Pages redirects
-# Pages already auto-serves /story for /story.html and 308-redirects /story.html → /story,
-# so /story → /story.html rewrites cause an infinite loop. Only add non-conflicting aliases here.
-/our-story  /story  301
+# Cloudflare Pages redirects for tulq.health.
+#
+# Since 5 December 2026 tulqhealth.com is TULQ's one domain for search
+# (Jayson approved the SEO ranking plan). Every tulq.health page lives at the
+# same path under tulqhealth.com/tribal/ (tools/mirror-tribal.py copies it
+# there on every build), and every path here 301s to it. Email at
+# tulq.health is not affected; this only covers the website.
+#
+# Order matters: the first matching rule wins.
+/privacy       https://tulqhealth.com/privacy           301
+/our-story     https://tulqhealth.com/tribal/story      301
+/*             https://tulqhealth.com/tribal/:splat     301

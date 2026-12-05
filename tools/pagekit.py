@@ -133,6 +133,7 @@ CARE = Site(
             ("Home health", "/for/home-health"),
             ("FQHC &amp; health centers", "/for/health-centers"),
             ("Rural health clinics", "/nurse-triage-for-rural-health-clinics"),
+            ("Tribal &amp; IHS programs", "/tribal/"),
             ("Compare providers", "/compare/"),
         )),
         ("Company", (

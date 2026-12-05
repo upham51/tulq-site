@@ -1826,7 +1826,7 @@ def compare_intellatriage() -> Page:
          "Purchased/Referred Care content in its public materials. That is not a "
          "criticism; it is simply not the market it was built for. If you are a "
          "tribal health program, our tribal practice lives at "
-         "<a href=\"https://tulq.health/for/tribal-health-ihs\">tulq.health</a>.</p>"),
+         "<a href=\"/tribal/for/tribal-health-ihs\">TULQ for tribal health</a>.</p>"),
         ("Is a newer vendor a risk?",
          "<p>Yes, and you should price that risk. The mitigations that actually work "
          "are contractual: service levels with teeth, a defined implementation and "
