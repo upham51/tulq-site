@@ -6,3 +6,6 @@
 # The wellness-visit explainer lives at /awv, the correct acronym and the one
 # the rest of the repo already uses. /avw is the transposition people type.
 /avw        /awv    301
+
+# tulq.health/our-story used to alias /story; it now lands here.
+/tribal/our-story  /tribal/story  301

@@ -36,7 +36,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SITES = [ROOT, ROOT / "care"]
+# care/tribal is the mirror of the root site (mirror-tribal.py) with its own copies.
+SITES = [ROOT, ROOT / "care", ROOT / "care" / "tribal"]
 SHEETS = ("styles.css", "pages.css")
 SCRIPTS = ("rivers.js", "landing.js", "awv-worksheet.js", "awv-worksheet.css")
 ASSETS = SHEETS + SCRIPTS
@@ -66,7 +67,8 @@ def main() -> int:
         pages = sorted(site.glob("**/*.html"))
         for page in pages:
             # Root site must not claim care/'s pages.
-            if site == ROOT and page.is_relative_to(ROOT / "care"):
+            # A page belongs to the deepest site directory that holds it.
+            if any(other != site and other.is_relative_to(site) and page.is_relative_to(other) for other in SITES):
                 continue
             scanned += 1
             text = page.read_text(encoding="utf-8")
@@ -93,7 +95,8 @@ def main() -> int:
     stale = []
     for site in SITES:
         for page in sorted(site.glob("**/*.html")):
-            if site == ROOT and page.is_relative_to(ROOT / "care"):
+            # A page belongs to the deepest site directory that holds it.
+            if any(other != site and other.is_relative_to(site) and page.is_relative_to(other) for other in SITES):
                 continue
             for m in REF.finditer(page.read_text(encoding="utf-8")):
                 ver = (m.group(4) or "")[3:]

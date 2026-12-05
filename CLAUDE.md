@@ -2,6 +2,17 @@
 
 ## Domains
 
+**Since 5 December 2026 tulqhealth.com is the one domain for search.** Jayson
+approved the SEO ranking plan that day: two near-zero-authority domains split
+every link TULQ earns. The tribal site is still written to the repo root (by
+`tools/build-pages.py` and the hand-written root pages, edited there as
+before), then `tools/mirror-tribal.py` copies it to `care/tribal/`, served at
+`tulqhealth.com/tribal/`, rewriting links, canonicals and schema ids. The root
+`_redirects` 301s every tulq.health path to the same path under
+`tulqhealth.com/tribal/` (privacy to `tulqhealth.com/privacy`). Never edit
+`care/tribal/` by hand; email at `@tulq.health` is unaffected. The notes
+below about two self-canonical sites describe the time before this.
+
 - **Root site** (`/`, IHS/tribal-facing): `tulq.health`
 - **B2B / non-tribal site** (`care/` subsite): **`tulqhealth.com`** — this is
   the live, canonical domain as of 2026-07-25. The README's mention of

@@ -110,6 +110,15 @@ def write_sitemap(site, pages: list[Page]) -> Path:
             continue
         entries.append((canonical_path(page), page.priority, "monthly"))
 
+    # tulq.health now 301s to tulqhealth.com/tribal/ (tools/mirror-tribal.py),
+    # so the tribal pages are listed in the tulqhealth.com sitemap under /tribal.
+    if site.key == CARE.key:
+        for path, priority, freq in STATIC[TRIBAL.key]:
+            entries.append(("/tribal" + path, priority, freq))
+        for page in pages:
+            if page.site.key == TRIBAL.key and page.index_in_sitemap:
+                entries.append(("/tribal" + canonical_path(page), page.priority, "monthly"))
+
     seen = set()
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -160,10 +169,15 @@ def main() -> int:
     dst.write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
     print("  mirrored pages.css into care/")
 
+    # tulq.health redirects to tulqhealth.com/tribal/: copy the tribal pages there.
+    import subprocess
+    rc = subprocess.call([sys.executable, str(Path(__file__).parent / "mirror-tribal.py")])
+    if rc:
+        return rc
+
     # Stylesheets are served immutable for a year, so every reference has to
     # carry a content hash or CSS edits never reach a returning visitor.
     print()
-    import subprocess
     rc = subprocess.call([sys.executable, str(Path(__file__).parent / "stamp-assets.py")])
     return rc
 
