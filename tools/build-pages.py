@@ -175,6 +175,11 @@ def main() -> int:
     if rc:
         return rc
 
+    # llms.txt for tulqhealth.com, built from the sitemap once every page is on disk.
+    rc = subprocess.call([sys.executable, str(Path(__file__).parent / "build-llms.py")])
+    if rc:
+        return rc
+
     # Stylesheets are served immutable for a year, so every reference has to
     # carry a content hash or CSS edits never reach a returning visitor.
     print()

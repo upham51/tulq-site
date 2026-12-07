@@ -1,0 +1,86 @@
+# TULQ
+
+> TULQ is a nurse-led clinical services company. Licensed registered nurses run after-hours telephone triage, Medicare care management and annual wellness visits for rural health clinics, community health centers, critical access hospitals, hospices, home health agencies, physician practices, and tribal and urban Indian health programs. The registered nurse owns every disposition; software only handles intake.
+
+Nurses work Schmitt-Thompson telephone triage protocols. Clinical content is reviewed by Jayson Forrest Minagawa, RN, BSN, Clinical Director. TULQ is pre-launch: no page claims call volumes, uptime or client references. Factual claims cite public sources (CMS, IHS, HRSA, KFF, statute and the CFR). Contact: https://tulqhealth.com/contact
+
+## Services
+
+- [Nurse Triage, Care Management & AWV Services | TULQ](https://tulqhealth.com/): Licensed RNs who run your after-hours triage line, your Medicare care management program, and your annual wellness visits. No software to buy. Talk to us.
+- [Nurse-Led Clinical Services for Practices | TULQ](https://tulqhealth.com/services/): Licensed RNs who run your after-hours triage line, your Medicare care management program, and your annual wellness visits. See what each costs.
+- [After-Hours Nurse Triage Service | RN on Every Call](https://tulqhealth.com/services/after-hours-nurse-triage): RN-owned 24/7 nurse triage on Schmitt-Thompson protocols. A licensed nurse owns every disposition. Built for small, low-call-volume practices. See pricing.
+- [Outsourced Care Management: CCM, APCM & TCM | TULQ](https://tulqhealth.com/services/care-management): Remote RNs run your CCM, APCM, PCM, and TCM programs and return audit-ready documentation. Built for small and rural practices. No software to buy.
+- [Outsource Medicare Annual Wellness Visits | TULQ](https://tulqhealth.com/services/medicare-annual-wellness-visits): Compact-licensed RNs complete Medicare AWVs by phone and return finished documentation to your clinic. Priced per completed visit. Raise completion rates.
+- [How Nurse-Led Annual Wellness Visits Get Paid | TULQ](https://tulqhealth.com/awv): A plain English guide to the three federal rules that let a contracted nurse complete your Medicare annual wellness visits by phone. Read the chain.
+
+## By practice type
+
+- [24/7 Nurse Triage for Hospice · Medicare CoP | TULQ](https://tulqhealth.com/nurse-triage-for-hospice): A 24/7 RN-staffed nurse triage line for hospice agencies meeting the Medicare CoP for round-the-clock nurse availability. Flat monthly pricing. Talk to us.
+- [Home Health After-Hours Nurse Triage Line | TULQ](https://tulqhealth.com/for/home-health): Outsourced after-hours nurse triage for home health agencies. Licensed RNs on first call, Schmitt-Thompson protocols, HHVBP-aware. Talk to our team.
+- [24/7 Nurse Triage for Rural Health Clinics & CAHs | TULQ](https://tulqhealth.com/nurse-triage-for-rural-health-clinics): A 24/7 RN-staffed nurse triage line for rural health clinics and critical access hospitals demonstrating after-hours coverage. Flat monthly pricing. Talk to us.
+- [FQHC & Community Health Center Nurse Triage | TULQ](https://tulqhealth.com/for/health-centers): 24/7 nurse triage for federally qualified health centers and community health centers. Flat monthly pricing built for safety-net budgets. Talk to us.
+
+## Free tools
+
+- [Medicare AWV Revenue Gap Calculator | Free | TULQ](https://tulqhealth.com/tools/awv-revenue-calculator): Free calculator: enter your Medicare panel and completion rate to see the annual wellness visit revenue your practice is not billing. 2026 rates, no signup.
+- [Free Annual Wellness Visit Worksheet | 42 CFR 410.15](https://tulqhealth.com/tools/annual-wellness-visit-worksheet): A free browser-based Medicare annual wellness visit worksheet built to the elements at 42 CFR 410.15. Generates a structured note. No patient data leaves it.
+
+## Comparisons
+
+- [Compare Nurse Triage & Care Management Vendors | TULQ](https://tulqhealth.com/compare/): Honest comparisons of the nurse triage and care management vendors: IntellaTriage, ChartSpan, Signallamp, ThoroughCare and more, including when to choose them.
+- [IntellaTriage Alternative: An Honest Comparison | TULQ](https://tulqhealth.com/compare/intellatriage-alternative): How TULQ compares with IntellaTriage on protocols, segment focus, pricing structure, and operating history, including when to choose the incumbent.
+- [Conduit Health Partners Alternative | TULQ](https://tulqhealth.com/compare/conduit-health-partners-alternative): How TULQ compares with Conduit Health Partners on triage model, buyer focus, transfer services, and published outcome data, and when to choose Conduit.
+- [AccessNurse Alternative for Health Centers | TULQ](https://tulqhealth.com/compare/accessnurse-alternative): How TULQ compares with AccessNurse on licensure coverage, specialty verticals, community health center focus, and pricing, and when to choose AccessNurse.
+- [ChartSpan Alternative: Nurse-Led Care Management | TULQ](https://tulqhealth.com/compare/chartspan-alternative): An honest ChartSpan comparison for small and rural practices: full-service scale against a designated nurse team working inside your own record.
+- [Signallamp Alternative: Flat-Fee Care Management | TULQ](https://tulqhealth.com/compare/signallamp-alternative): Signallamp and TULQ run the same embedded-nurse model. The differences are customer size and how the vendor gets paid: revenue share against flat fee.
+- [ThoroughCare Alternative: Nurses, Not Software | TULQ](https://tulqhealth.com/compare/thoroughcare-alternative): ThoroughCare sells a care coordination platform. TULQ sells the nurses. Which one you need depends on whether you have the staff or only the tool.
+
+## Resources
+
+- [Nurse Triage, Care Management & AWV Resources | TULQ](https://tulqhealth.com/resources/): Sourced explainers on after-hours coverage costs, CCM and APCM billing, the G0511 sunset, wellness visit rules, and two free tools. No signup.
+- [The True Cost of After-Hours On-Call Nursing](https://tulqhealth.com/resources/true-cost-of-after-hours-on-call): On-call differentials are a fraction of the total. The four buckets behind the real cost of after-hours coverage, and how to run the numbers yourself.
+- [Nurse Triage vs Answering Service: The Difference](https://tulqhealth.com/resources/nurse-triage-vs-answering-service): An answering service takes a message; nurse triage makes a clinical decision. The one question that tells you which you are actually being sold.
+- [How After-Hours Access Affects Hospice CAHPS Scores](https://tulqhealth.com/resources/hospice-cahps-after-hours): Which CAHPS Hospice measures after-hours coverage actually moves, which it doesn't, and the operational proxies to track while you wait for the public report.
+- [HHVBP and ED Use: How After-Hours Triage Moves It](https://tulqhealth.com/resources/hhvbp-ed-use): CMS moved to a within-stay Potentially Preventable Hospitalization measure for CY2025. Where nurse triage interrupts that pathway, and how to model it.
+- [APCM Billing at an FQHC or RHC: G0556-G0558](https://tulqhealth.com/resources/apcm-billing-fqhc-rhc): Advanced Primary Care Management explained for health centers: the three codes, why the time thresholds went away, and where 24/7 access coverage fits.
+- [G0511 Is Gone: RHC & FQHC Care Management in 2026](https://tulqhealth.com/resources/g0511-sunset-rhc-fqhc-billing): G0511 is retired. How rural health clinics and FQHCs bill care management in 2026: the replacement codes, coinsurance, cost report, and supervision.
+- [Nurse Licensure Compact States: What It Means for You](https://tulqhealth.com/resources/nurse-licensure-compact-states): How the Nurse Licensure Compact works, why nursing licensure follows the patient's state, and the question to ask any remote nursing vendor.
+- [Care Management Outsourcing for Small Practices](https://tulqhealth.com/resources/care-management-outsourcing-small-practices): Why small practices stall on CCM and APCM, what good looks like at small scale, and how to decide between hiring a coordinator and outsourcing.
+- [Who Can Perform a Medicare Annual Wellness Visit?](https://tulqhealth.com/resources/who-can-perform-annual-wellness-visit): Who may perform an AWV versus who may bill it, what direct supervision really requires, and whether a nurse can deliver the visit by telephone.
+- [How to Increase Annual Wellness Visit Completion Rates](https://tulqhealth.com/resources/increase-awv-completion-rates): Six structural fixes that move AWV completion rates, why the visit loses to sick visits, and how to do the arithmetic before starting a program.
+- [After-Hours Coverage for Critical Access Hospitals](https://tulqhealth.com/resources/critical-access-hospital-after-hours): What the CAH conditions of participation require, what they leave uncovered, and why staffing a 24/7 phone seat rarely works for a small hospital.
+
+## Tribal and Indian health programs
+
+- [IHS Nurse Advice Line | 24/7 Tribal Triage | TULQ](https://tulqhealth.com/tribal/): An RN-staffed 24/7 nurse advice line for Indian Health Service beneficiaries, 638 tribal health programs, and Urban Indian Organizations. Talk to our team.
+- [Our Story | RN-Staffed Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/story): TULQ takes its name from tultxʷ, the Lushootseed word for a confluence of rivers. How a Snoqualmie citizen and an ICU nurse built the line. Read the story.
+- [Contact TULQ | IHS & Tribal Nurse Line Inquiries](https://tulqhealth.com/tribal/contact): Reach the TULQ team about IHS nurse advice line solicitations, tribal health coverage, and clinical partnerships. NAICS & UEI registered. Send a message.
+- [IHS Nurse Advice Line for Tribal Health | TULQ](https://tulqhealth.com/tribal/for/tribal-health-ihs): A 24/7 nurse advice line for IHS service units, 638 tribal health programs, and Urban Indian Organizations. Answered live by licensed RNs. Talk to us.
+- [Buy Indian Act Nurse Triage Vendor | ISBEE | TULQ](https://tulqhealth.com/tribal/buy-indian-act): How the Buy Indian Act (25 U.S.C. § 47) applies to IHS nurse advice line contracts, what separates an IEE from an ISBEE, and what officers verify.
+- [IHS Nurse Triage Sources Sought & RFQs | TULQ](https://tulqhealth.com/tribal/for/contracting-officers): For IHS contracting officers researching nurse advice line requirements: capability summary, NAICS codes, and recent procurement history by Area.
+- [IHS Areas: Nurse Advice Line Coverage | TULQ](https://tulqhealth.com/tribal/areas/): All twelve Indian Health Service Areas, the states each covers, and where nurse advice line procurement has recently been active. See the map.
+- [Alaska Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/alaska-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Alaska Area. Answered live by RNs, 24/7. Talk to our team.
+- [Albuquerque Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/albuquerque-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Albuquerque Area. Answered live by RNs, 24/7. Talk to our team.
+- [Bemidji Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/bemidji-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Bemidji Area. Answered live by RNs, 24/7. Talk to our team.
+- [Billings Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/billings-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Billings Area. Answered live by RNs, 24/7. Talk to our team.
+- [California Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/california-area): Nurse advice line coverage for IHS facilities and tribal health programs in the California Area. Answered live by RNs, 24/7. Talk to our team.
+- [Great Plains Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/great-plains-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Great Plains Area. Answered live by RNs, 24/7. Talk to our team.
+- [Nashville Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/nashville-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Nashville Area. Answered live by RNs, 24/7. Talk to our team.
+- [Navajo Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/navajo-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Navajo Area. Answered live by RNs, 24/7. Talk to our team.
+- [Oklahoma City Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/oklahoma-city-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Oklahoma City Area. Answered live by RNs, 24/7. Talk to our team.
+- [Phoenix Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/phoenix-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Phoenix Area. Answered live by RNs, 24/7. Talk to our team.
+- [Portland Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/portland-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Portland Area. Answered live by RNs, 24/7. Talk to our team.
+- [Tucson Area IHS Nurse Advice Line | TULQ](https://tulqhealth.com/tribal/areas/tucson-area): Nurse advice line coverage for IHS facilities and tribal health programs in the Tucson Area. Answered live by RNs, 24/7. Talk to our team.
+- [Resources: Tribal Health & IHS Nurse Triage | TULQ](https://tulqhealth.com/tribal/resources/): Plain-language explainers on Purchased/Referred Care, the Buy Indian Act, ER diversion in Indian Country, and culturally competent telephone triage.
+- [How a Nurse Advice Line Protects Your PRC Budget](https://tulqhealth.com/tribal/resources/nurse-advice-line-prc-budget): Purchased/Referred Care is a finite annual allocation and avoidable ER visits draw against it. How nurse triage changes the arithmetic. Read more.
+- [What Is Purchased/Referred Care (PRC)? | TULQ](https://tulqhealth.com/tribal/resources/what-is-purchased-referred-care): A plain-language explainer on Purchased/Referred Care: eligibility, payer of last resort, notification deadlines, medical priority, and why the budget runs out.
+- [ISBEE vs IEE: Which Buy Indian Set-Aside Applies?](https://tulqhealth.com/tribal/resources/isbee-vs-iee-set-asides): The difference between an Indian Economic Enterprise and an Indian Small Business Economic Enterprise, and why it changes with the NAICS code.
+- [Culturally Competent Telephone Triage for AI/AN Patients](https://tulqhealth.com/tribal/resources/culturally-competent-telephone-triage): What cultural competency means on a triage call: household structure, understated pain, distance as a clinical variable, and how to test a claim.
+- [Reducing Avoidable ER Visits in Indian Country](https://tulqhealth.com/tribal/resources/reducing-avoidable-er-visits-indian-country): What the data supports on AI/AN emergency department use, what vendors overclaim, and how to size ER diversion for a tribal health program honestly.
+- [After-Hours Coverage for Urban Indian Organizations](https://tulqhealth.com/tribal/resources/after-hours-coverage-urban-indian-organizations): UIOs serve most of the AI/AN population but sit outside Purchased/Referred Care. What that changes about after-hours triage, and how it gets funded.
+- [Best Nurse Triage Company for Tribal Health | TULQ](https://tulqhealth.com/tribal/compare/nurse-triage-for-tribal-health): Comparing nurse triage vendors for tribal health: what the national operators do well, where they don't fit Indian Country, and when to pick them.
+
+## Company
+
+- [Our Story | The Name Behind TULQ](https://tulqhealth.com/story): TULQ takes its name from tultxʷ, the Lushootseed word for the confluence of two rivers, because the work is a confluence too. Read the story.
+- [Contact TULQ | Nurse-Led Clinical Services](https://tulqhealth.com/contact): Reach the TULQ team about after-hours nurse triage, Medicare care management, or annual wellness visits for your practice or agency. Send us a message.

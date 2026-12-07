@@ -213,7 +213,39 @@ def post_true_cost() -> Page:
 
 
 def post_triage_vs_answering() -> Page:
-    body = """    <p>The two services occupy the same slot in an operations diagram and do
+    qa = [
+        ("What is the difference between nurse triage and an answering service?",
+         "<p>An answering service operator takes a message and passes it to your "
+         "on-call clinician; they cannot legally assess a symptom. In nurse triage a "
+         "licensed registered nurse works the caller through a physician-authored "
+         "protocol and reaches a documented disposition: care at home, be seen "
+         "tomorrow, urgent care, or the emergency department now.</p>"),
+        ("Which is better for a clinic after hours?",
+         "<p>Nurse triage, if your clinicians are being woken by calls a nurse could "
+         "resolve. An answering service, if after-hours volume is low, the calls are "
+         "mostly administrative and nobody is carrying call burden. Buy the one that "
+         "matches the problem you have.</p>"),
+        ("How do I tell which one a vendor is really selling?",
+         "<p>Ask what percentage of after-hours calls reach your clinician. With an "
+         "answering service the honest answer is most of them. With nurse triage it "
+         "should be a minority, because the nurse resolves what a nurse can "
+         "resolve.</p>"),
+        ("Is a nurse on standby behind an answering service the same as triage?",
+         "<p>Usually not. If the operator decides which calls sound clinical enough to "
+         "escalate, the filtering decision is still being made by someone who is not "
+         "qualified to make it.</p>"),
+    ]
+    body = """    <div class="callout">
+      <div class="callout-head">The short answer</div>
+      <p>An answering service takes a message; nurse triage makes a clinical
+      decision. With an answering service, a non-clinical operator logs the call and
+      reaches your on-call clinician for anything that might be clinical. With nurse
+      triage, a registered nurse assesses the caller on a physician-authored protocol
+      and resolves what a nurse can resolve, so your clinician hears only about the
+      calls that need them.</p>
+    </div>
+
+    <p>The two services occupy the same slot in an operations diagram and do
     fundamentally different work. The confusion is understandable and it is expensive,
     because organizations buy the cheaper one, discover it did not solve the problem,
     and conclude that outsourcing after-hours does not work.</p>
@@ -316,6 +348,7 @@ def post_triage_vs_answering() -> Page:
         ),
         body=body,
         reviewed=True,
+        qa=qa,
         sources=[
             ("American Academy of Ambulatory Care Nursing, <em>Scope and Standards of Practice for Professional Telehealth Nursing</em>.",
              "https://www.aaacn.org/telehealth-nursing-practice"),
