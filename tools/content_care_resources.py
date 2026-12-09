@@ -735,7 +735,19 @@ def post_g0511_sunset() -> Page:
     rules allow. /resources/apcm-billing-fqhc-rhc owns the APCM code detail
     and this links across to it rather than restating it.
     """
-    body = """    <p>For years a rural health clinic or federally qualified health center that
+    body = """    <div class="callout">
+      <div class="callout-head">The short answer</div>
+      <p>Yes, a rural health clinic or federally qualified health center can outsource
+      chronic care management to remote nurses. CMS does not require face-to-face
+      services for RHC or FQHC care coordination, and auxiliary personnel may provide
+      them under general supervision, so the billing practitioner directs the work
+      without being in the room. The clinic still bills, owns the patient relationship,
+      and must make sure no other practitioner bills care coordination for that patient
+      in the same period. Since 2026 it bills the individual care management codes, not
+      the old G0511 bundle.</p>
+    </div>
+
+    <p>For years a rural health clinic or federally qualified health center that
     did care-management work reported one bundled code, G0511, and received one
     bundled payment for it. That code was discontinued, and beginning in 2026 those
     organizations bill the individual care management codes at national non-facility
@@ -863,7 +875,7 @@ def post_g0511_sunset() -> Page:
          "codes. CMS pays them at the national, non-facility Physician Fee Schedule "
          "rate.</p>"),
 
-        ("Can our nurses do this remotely?",
+        ("Can an RHC or FQHC outsource chronic care management to remote nurses?",
          "<p>Yes, and this is the part most summaries skip. CMS does not require "
          "face-to-face services for RHC or FQHC care coordination, and auxiliary "
          "personnel may provide them under general supervision. General supervision "
