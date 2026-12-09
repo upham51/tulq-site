@@ -16,3 +16,11 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+
+# The Pages alias and its previews serve the same pages as tulqhealth.com.
+# Search had indexed tulq-care.pages.dev by December 2026; keep it out.
+https://tulq-care.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:hash.tulq-care.pages.dev/*
+  X-Robots-Tag: noindex
