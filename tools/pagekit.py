@@ -152,7 +152,7 @@ CARE = Site(
     legal=(
         "© 2026 TULQ LLC",
         "Nurse Triage · Care Management · Wellness Visits",
-        "Licensed RNs · Schmitt-Thompson Protocols",
+        "Licensed RNs · Protocol-based triage",
     ),
 )
 

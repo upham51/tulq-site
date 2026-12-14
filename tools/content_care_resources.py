@@ -20,7 +20,8 @@ SITE = CARE
 def _post(slug: str, title: str, description: str, eyebrow: str, h1: str,
           deck: str, body: str, *, reviewed: bool = False,
           qa: list | None = None, sources: list[str] | None = None,
-          disclaimer: str = "", cta_title: str = "", cta_body: str = "") -> Page:
+          disclaimer: str = "", cta_title: str = "", cta_body: str = "",
+          published: str = "") -> Page:
     page = Page(
         site=SITE,
         slug=f"resources/{slug}",
@@ -37,6 +38,8 @@ def _post(slug: str, title: str, description: str, eyebrow: str, h1: str,
         cta_title=cta_title,
         cta_body=cta_body,
     )
+    if published:
+        page.published = published
     parts = [body]
     if qa:
         parts.append(faq_block(qa))
@@ -322,7 +325,8 @@ def post_triage_vs_answering() -> Page:
 
     <ul>
       <li>Who answers the first call, and what licensure do they hold?</li>
-      <li>What protocol standard do the nurses work from?</li>
+      <li>What protocol standard do the nurses work from? (Most use the
+      <a href="/resources/schmitt-thompson-protocols">Schmitt-Thompson protocols</a>.)</li>
       <li>What share of calls resolve without reaching our clinician?</li>
       <li>What does the documentation look like when it reaches us, and in what
       format?</li>
@@ -617,19 +621,28 @@ def post_apcm() -> Page:
     <div class="table-scroll">
       <table class="data">
         <thead>
-          <tr><th>Code</th><th>Tier</th><th>2025 national allowable (approx.)</th></tr>
+          <tr><th>Code</th><th>Tier</th><th>Total RVUs (non-facility)</th><th>2026 non-facility</th><th>2026 facility</th><th>2025 national</th></tr>
         </thead>
         <tbody>
-          <tr><td>G0556</td><td>Level 1: lower complexity</td><td>$15.20</td></tr>
-          <tr><td>G0557</td><td>Level 2: two or more chronic conditions</td><td>$48.84</td></tr>
-          <tr><td>G0558</td><td>Level 3: qualified Medicare beneficiary, higher complexity</td><td>$107.07</td></tr>
+          <tr><td>G0556</td><td>Level 1: one chronic condition or fewer</td><td>0.49</td><td>$16.37</td><td>$11.02</td><td>$15.20</td></tr>
+          <tr><td>G0557</td><td>Level 2: two or more chronic conditions</td><td>1.61</td><td>$53.78</td><td>$33.73</td><td>$48.84</td></tr>
+          <tr><td>G0558</td><td>Level 3: qualified Medicare beneficiary, higher complexity</td><td>3.51</td><td>$117.24</td><td>$72.81</td><td>$107.07</td></tr>
         </tbody>
       </table>
     </div>
 
-    <p>NACHC's APCM guidance has listed distinct FQHC Medicare rates for the lower two
-    tiers (roughly $16.37 for G0556 and $53.77 for G0557) and rates were
-    adjusted upward across all three codes for 2026.</p>
+    <p>The 2026 figures are per patient per month: the total relative value units in
+    CMS's January 2026 relative value file (RVU26A) multiplied by the 2026 conversion
+    factor of $33.4009. Clinicians who qualify as Advanced APM participants are paid
+    on a conversion factor of $33.5675, which gives $16.45, $54.04 and $117.82. These
+    are national amounts before your locality's geographic adjustment.</p>
+
+    <p>For a health center the non-facility column is the one that matters. FQHCs and
+    RHCs are paid for the individual care management codes at the national
+    non-facility rate rather than through their encounter rate, which is set out in
+    <a href="/resources/g0511-sunset-rhc-fqhc-billing">G0511 is gone: what health
+    centers bill now</a>. The 2025 column is the average national allowable from the
+    CY2025 fee schedule, for comparison.</p>
 
     <div class="callout callout--amber">
       <div class="callout-head">Check these before you model on them</div>
@@ -688,11 +701,12 @@ def post_apcm() -> Page:
 
     return _post(
         slug="apcm-billing-fqhc-rhc",
+        published="2026-12-14",
         title="APCM Billing at an FQHC or RHC: G0556-G0558",
         description=(
-            "Advanced Primary Care Management explained for health centers: the three "
-            "codes, why the time thresholds went away, and where 24/7 access coverage "
-            "fits."
+            "Advanced Primary Care Management for health centers: 2026 national rates "
+            "for G0556, G0557 and G0558, why the time thresholds went away, and where "
+            "24/7 access fits."
         ),
         eyebrow="Reimbursement",
         h1="APCM at a health center: <em>G0556 to G0558.</em>",
@@ -703,7 +717,9 @@ def post_apcm() -> Page:
         ),
         body=body,
         sources=[
-            ("CMS Physician Fee Schedule, Advanced Primary Care Management (CY2025).",
+            ("CMS, PFS relative value file RVU26A, January 2026 release (total RVUs and conversion factors for G0556 to G0558).",
+             "https://www.cms.gov/medicare/payment/fee-schedules/physician/pfs-relative-value-files/rvu26a"),
+            ("CMS Physician Fee Schedule.",
              "https://www.cms.gov/medicare/payment/fee-schedules/physician"),
             ("National Association of Community Health Centers, APCM reimbursement tip sheet.",
              "https://www.nachc.org/wp-content/uploads/2025/03/APCM-Reimbursement-Tip-Sheet.pdf"),
@@ -1582,10 +1598,382 @@ def post_cah() -> Page:
     )
 
 
+def post_what_is_triage() -> Page:
+    """Owns 'telephone triage' and 'what is a triage nurse'.
+
+    Deliberately an explainer, not a sales page: it defines the job, walks
+    one call end to end, and separates phone triage from emergency
+    department triage, then links to the service page and the answering
+    service comparison rather than re-arguing either.
+    """
+    qa = [
+        ("What is telephone nurse triage?",
+         "<p>A registered nurse assesses a caller's symptoms by phone, using a "
+         "physician-authored protocol, and decides how urgently and where the "
+         "person needs care: call 911 now, go to the emergency department, be seen "
+         "today or later, or care for it at home. The nurse documents the call and "
+         "passes it to the patient's own clinician.</p>"),
+        ("What does a triage nurse do?",
+         "<p>A triage nurse sorts patients by how urgently they need care. In an "
+         "emergency department that happens face to face, usually with the five-level "
+         "Emergency Severity Index. In telephone triage it happens by phone, with a "
+         "symptom protocol, and the outcome is a disposition: where the caller should "
+         "go and how soon.</p>"),
+        ("Can a licensed practical nurse or medical assistant do telephone triage?",
+         "<p>Telephone triage involves nursing assessment, which state nurse practice "
+         "acts generally reserve for registered nurses. Rules differ by state, so check "
+         "the practice act for each state your callers are in. An unlicensed operator "
+         "can take a message; they cannot assess a symptom.</p>"),
+        ("Does the nurse need a license in the caller's state?",
+         "<p>Yes. Nursing is regulated where the patient is, not where the nurse sits. "
+         "A nurse with a multistate compact license can triage callers in other compact "
+         "states; for the rest, the nurse needs that state's license.</p>"),
+        ("Is telephone triage the same as a nurse advice line?",
+         "<p>They overlap. A nurse advice line is often run by a health plan for its "
+         "members; telephone triage is usually run for a practice or agency on behalf "
+         "of its own patients, after hours or as overflow. Both should run on a "
+         "protocol and end in a documented disposition.</p>"),
+    ]
+    body = """    <div class="callout">
+      <div class="callout-head">The short answer</div>
+      <p>Telephone nurse triage is a registered nurse assessing a caller's
+      symptoms by phone and deciding how urgently, and where, they need care. The
+      nurse works through a physician-authored protocol, reaches a disposition
+      (911 now, emergency department, be seen today, be seen this week, or home
+      care), documents it, and hands it to the patient's own clinician.</p>
+    </div>
+
+    <p>The word triage comes from the French <em>trier</em>, to sort. Every form of
+    nursing triage is sorting by urgency. What changes from setting to setting is
+    whether the nurse can see the patient, what tool they sort with, and what
+    happens next.</p>
+
+    <h2>Two kinds of triage nurse</h2>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>&nbsp;</th><th>Emergency department triage</th><th>Telephone triage</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Where the patient is</td><td>In front of the nurse</td><td>At home, on the phone</td></tr>
+          <tr><td>What the nurse can use</td><td>Vital signs, appearance, examination</td><td>Only what the caller describes</td></tr>
+          <tr><td>Usual tool</td><td>Emergency Severity Index (five levels)</td><td>Symptom protocols, such as Schmitt-Thompson</td></tr>
+          <tr><td>The question answered</td><td>Who is seen first?</td><td>Where should this person go, and how soon?</td></tr>
+          <tr><td>Typical outcome</td><td>A place in the queue</td><td>A disposition, from 911 now to home care</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The Emergency Severity Index was created in 1998 and has been owned by the
+    Emergency Nurses Association since 2019. Telephone triage has no single owner;
+    most call centers in North America license the Schmitt-Thompson protocols, which
+    we describe in <a href="/resources/schmitt-thompson-protocols">a separate
+    explainer</a>.</p>
+
+    <h2>How one call works</h2>
+
+    <ol>
+      <li><strong>Intake.</strong> The nurse confirms who and where the patient is,
+      their age, and who is calling. Location matters because the nurse must be
+      licensed in the patient's state.</li>
+      <li><strong>The emergency screen.</strong> Before anything else, the nurse
+      rules out the calls that need 911: not breathing, unresponsive, severe
+      bleeding, signs of stroke.</li>
+      <li><strong>Choosing the protocol.</strong> The nurse picks the protocol that
+      matches the main symptom, such as chest pain, fever in a child, or abdominal
+      pain.</li>
+      <li><strong>Assessment questions.</strong> The questions run from most to least
+      serious. The first one the caller answers yes to sets the disposition, so a
+      true emergency surfaces in the first minute, not the tenth.</li>
+      <li><strong>Disposition.</strong> The protocol's answer, which the nurse may
+      raise to a more urgent level on clinical judgment. Lowering one is discouraged
+      and is governed by the practice's own policy.</li>
+      <li><strong>Care advice.</strong> For lower-urgency outcomes, what to do at
+      home, and exactly what should prompt a call back.</li>
+      <li><strong>Documentation and handoff.</strong> A written record of the
+      assessment and disposition goes to the patient's clinician, and anything the
+      protocol escalates reaches the on-call clinician directly.</li>
+    </ol>
+
+    <h2>What the dispositions look like</h2>
+
+    <p>Each protocol ends in one of a fixed set of outcomes. In the office hours
+    version of the Schmitt-Thompson protocols, from most to least urgent, they run:
+    call 911 now; go to the emergency department now; go to the emergency department
+    or urgent care now; go to the office now; see in the office today; today or
+    tomorrow; within 3 days; within 2 weeks; and home care. The after-hours version
+    uses its own set, written for a caller whose office is closed.</p>
+
+    <h2>Who is allowed to do it</h2>
+
+    <p>Assessing a symptom and deciding on a disposition is nursing assessment, and
+    state nurse practice acts generally reserve that for registered nurses. That is
+    the line between telephone triage and an answering service: an operator can take
+    a message and follow routing rules, but cannot judge whether a symptom is
+    dangerous. We set the two side by side in <a
+    href="/resources/nurse-triage-vs-answering-service">nurse triage vs answering
+    service</a>.</p>
+
+    <p>Licensure follows the patient. A nurse triaging a caller in Oregon needs to be
+    licensed for Oregon, either directly or through a compact license if both states
+    are in the compact. See <a href="/resources/nurse-licensure-compact-states">nurse
+    licensure compact states</a> for what that means when you hire a service.</p>
+
+    <h2>Where it is used</h2>
+
+    <ul>
+      <li><strong>Primary care and pediatric practices</strong>, after hours and as
+      daytime overflow, so the on-call physician is woken only for calls that need
+      one.</li>
+      <li><strong>Hospice and home health agencies</strong>, where an after-hours call
+      about a symptom decides whether a visit, a medication change, or a hospital
+      transfer happens.</li>
+      <li><strong>Health centers and rural clinics</strong>, which are expected to
+      provide coverage for medical emergencies after hours.</li>
+      <li><strong>Health plans and employers</strong>, as a member nurse line.</li>
+    </ul>
+
+    <h2>What good telephone triage looks like</h2>
+
+    <ul>
+      <li>A registered nurse answers, or calls back within minutes, not an operator
+      who decides which calls sound clinical.</li>
+      <li>The nurse uses a current, licensed protocol set and documents which one.</li>
+      <li>Every call ends in a stated disposition and a written record.</li>
+      <li>Escalation rules are written by the practice, not improvised by the
+      nurse.</li>
+      <li>The nurse holds a license for every state the callers are in.</li>
+    </ul>
+
+    <p>If you are deciding whether to outsource it, our <a
+    href="/services/after-hours-nurse-triage">after-hours nurse triage</a> page sets
+    out how TULQ runs it and what it costs, and <a href="/compare/">compare</a> sets
+    out the vendors we would point you to instead.</p>"""
+
+    return _post(
+        slug="what-is-telephone-nurse-triage",
+        published="2026-12-14",
+        title="What Is Telephone Nurse Triage? How It Works | TULQ",
+        description=(
+            "Telephone nurse triage explained: what a triage nurse does, how one call "
+            "runs from intake to disposition, who may do it, and how it differs from "
+            "ED triage."
+        ),
+        eyebrow="Basics",
+        h1="What is telephone <em>nurse triage?</em>",
+        deck=(
+            "A registered nurse, a protocol, and a decision about where a caller "
+            "should go and how soon. Here is the job, one call end to end, and how it "
+            "differs from triage in an emergency department."
+        ),
+        body=body,
+        reviewed=True,
+        qa=qa,
+        sources=[
+            ("Schmitt-Thompson Clinical Content, the guideline sets.",
+             "https://www.stcc-triage.com/the-guidelines"),
+            ("Schmitt-Thompson Office Hours protocols users guide (disposition levels, question order, upgrading and downgrading).",
+             "https://www.cleartriage.com/wp-content/uploads/STCC-OH-Users-Guide.pdf"),
+            ("Emergency Nurses Association, ENA updates Emergency Severity Index resources (2023).",
+             "https://ena.org/press-room/articles/detail/2023/04/25/ena-updates-emergency-severity-index-resources-to-improve-patient-triage"),
+            ("American Academy of Ambulatory Care Nursing, telehealth nursing practice.",
+             "https://www.aaacn.org/telehealth-nursing-practice"),
+            ("NCSBN, find your state's nurse practice act.",
+             "https://www.ncsbn.org/npa.htm"),
+            ("HRSA Health Center Program Compliance Manual, Chapter 7: coverage for medical emergencies during and after hours.",
+             "https://bphc.hrsa.gov/compliance/compliance-manual/chapter7"),
+        ],
+        disclaimer=(
+            "Reviewed December 2026. Scope of practice for telephone triage is set by "
+            "each state's nurse practice act and varies. This is general information, "
+            "not legal or clinical advice."
+        ),
+    )
+
+
+def post_schmitt_thompson() -> Page:
+    """Owns 'schmitt-thompson protocols'.
+
+    Describes the protocols from their publisher's own materials and a
+    licensed vendor's users guide. TULQ is pre-launch, so the page makes no
+    claim about a licence or a software platform it cannot yet show a buyer,
+    and tells the reader to ask every vendor, us included, for that proof.
+    """
+    qa = [
+        ("What are the Schmitt-Thompson protocols?",
+         "<p>A set of telephone triage guidelines for adult and pediatric symptoms, "
+         "written by two physicians, Dr. Barton Schmitt (pediatrics) and Dr. David "
+         "Thompson (internal and emergency medicine), and published by "
+         "Schmitt-Thompson Clinical Content. Nurses use them to decide how urgently a "
+         "caller needs care.</p>"),
+        ("What is the difference between After Hours and Office Hours?",
+         "<p>After Hours is written for call centers covering when the office is "
+         "closed; its publisher says 95% of after-hours and managed-care call centers "
+         "in North America use it. Office Hours is written for nurses inside a "
+         "practice during the day, where the patient can be fitted into the "
+         "schedule.</p>"),
+        ("How many Schmitt-Thompson protocols are there?",
+         "<p>The publisher lists 437 adult and 364 pediatric topics in the After Hours "
+         "set, and 260 adult and 259 pediatric topics in the Office Hours set, as of "
+         "December 2026. The numbers move each year as protocols are added.</p>"),
+        ("How often are they updated?",
+         "<p>Every year, according to the publisher, based on current literature, "
+         "national guidelines, quality improvement work and expert review. Ask any "
+         "vendor which year's version its nurses are using.</p>"),
+        ("How do you get access to them?",
+         "<p>Through licensed triage software from one of the publisher's partners, or "
+         "by licensing the content directly to build it into your own system. The "
+         "protocols are copyrighted; a vendor using them should be able to name the "
+         "licensed product and version.</p>"),
+        ("Can the nurse override the protocol?",
+         "<p>The nurse can raise a disposition to a more urgent level on clinical "
+         "judgment. Lowering one is discouraged in the publisher's guidance and is "
+         "governed by the practice's own policy.</p>"),
+    ]
+    body = """    <div class="callout">
+      <div class="callout-head">The short answer</div>
+      <p>The Schmitt-Thompson protocols are the physician-written telephone triage
+      guidelines most nurse call centers in North America use. Each protocol covers
+      one symptom, asks questions in order from most to least serious, and ends in a
+      disposition: call 911, go to the emergency department, be seen today or later,
+      or care for it at home. They come in two sets, After Hours and Office Hours,
+      each with adult and pediatric versions, and they are updated every year.</p>
+    </div>
+
+    <h2>Who wrote them</h2>
+
+    <p>Two physicians. <strong>Dr. Barton Schmitt</strong> is a pediatrician who
+    wrote the first book on telephone triage for pediatric clinics in 1980 and was
+    medical director of the pediatric call center at Children's Hospital Colorado
+    from 1988 to 2018. <strong>Dr. David Thompson</strong> is board-certified in
+    internal medicine and emergency medicine and wrote the adult protocols. Their
+    publisher, Schmitt-Thompson Clinical Content, authors, licenses and supports the
+    content, and says it has been developed continuously for more than 30
+    years.</p>
+
+    <h2>The two guideline sets</h2>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>&nbsp;</th><th>After Hours</th><th>Office Hours</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Written for</td><td>Call centers covering nights, weekends and holidays</td><td>Nurses inside a practice during the day</td></tr>
+          <tr><td>Adult topics</td><td>437</td><td>260</td></tr>
+          <tr><td>Pediatric topics</td><td>364</td><td>259</td></tr>
+          <tr><td>Publisher's reach claim</td><td>95% of after-hours and managed-care call centers in North America</td><td>10,000+ practices and clinics</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Topic counts and reach figures are the publisher's own, read in December 2026.
+    Both sets include a definition of when each protocol applies, assessment
+    questions, home care advice, first aid where relevant, and references.</p>
+
+    <h2>How a protocol works</h2>
+
+    <p>Every protocol has the same parts. The <strong>definition</strong> says which
+    symptoms must be present to use it, and a short list of questions sends the nurse
+    to a better-fitting protocol if one exists. The <strong>triage questions</strong>
+    are grouped by disposition and run from highest to lowest urgency. The nurse
+    stops at the first yes, and that question's disposition is the outcome. The
+    <strong>care advice</strong> covers the lower-urgency outcomes, telling the caller
+    what to do and what should make them call back.</p>
+
+    <p>The order is the safety feature. Because the most dangerous possibilities come
+    first, a caller describing a heart attack as indigestion meets the chest pain
+    questions before the nurse gets near antacids.</p>
+
+    <h2>What the nurse may change</h2>
+
+    <p>The protocols are decision support, not a script. The publisher's guidance
+    lets the nurse move a caller to a more urgent disposition whenever clinical
+    judgment says so. Moving a caller to a less urgent one is discouraged and is set
+    by the practice's own policy, not decided by the nurse alone. A good service will
+    show you how often its nurses upgrade, and why.</p>
+
+    <h2>How organizations get them</h2>
+
+    <p>The protocols are copyrighted content, licensed in two ways:</p>
+
+    <ul>
+      <li><strong>Through a triage software vendor</strong> that has licensed the
+      content and built it into a nurse-facing application. This is how most practices
+      and call centers use them.</li>
+      <li><strong>By licensing the content directly</strong>, for a hospital, health
+      plan or software company building it into its own system.</li>
+    </ul>
+
+    <h2>What to ask a triage vendor</h2>
+
+    <ul>
+      <li>Which protocol set do your nurses use: After Hours, Office Hours, or
+      something else?</li>
+      <li>Through which licensed software, and which year's version?</li>
+      <li>How do your nurses document which protocol and disposition each call
+      reached?</li>
+      <li>When do they upgrade a disposition, and who may downgrade one?</li>
+      <li>Who reviews calls afterwards, and how often?</li>
+    </ul>
+
+    <div class="callout callout--amber">
+      <div class="callout-head">Where TULQ stands</div>
+      <p>TULQ's triage service is designed to run on Schmitt-Thompson protocols. TULQ
+      is pre-launch, so this page does not name a licence or a software platform we
+      cannot yet show you. Ask us, as you should ask any vendor, for the licensed
+      product and version in writing before you sign.</p>
+    </div>
+
+    <p>For the job these protocols support, see <a
+    href="/resources/what-is-telephone-nurse-triage">what is telephone nurse
+    triage</a>. For how TULQ runs it, see <a
+    href="/services/after-hours-nurse-triage">after-hours nurse triage</a>.</p>"""
+
+    return _post(
+        slug="schmitt-thompson-protocols",
+        published="2026-12-14",
+        title="Schmitt-Thompson Protocols: What Triage Nurses Use | TULQ",
+        description=(
+            "Schmitt-Thompson telephone triage protocols explained: who wrote them, "
+            "After Hours vs Office Hours, how a protocol works, and what to ask a "
+            "triage vendor."
+        ),
+        eyebrow="Protocols",
+        h1="The Schmitt-Thompson <em>protocols.</em>",
+        deck=(
+            "The physician-written guidelines behind most nurse triage lines in North "
+            "America: who wrote them, the two sets, how one protocol works, and what "
+            "to ask a vendor that says it uses them."
+        ),
+        body=body,
+        reviewed=True,
+        qa=qa,
+        sources=[
+            ("Schmitt-Thompson Clinical Content, home page (authors, licenses and supports the guidelines; updated every year).",
+             "https://www.stcc-triage.com/"),
+            ("Schmitt-Thompson Clinical Content, the guideline sets (After Hours and Office Hours topic counts).",
+             "https://www.stcc-triage.com/the-guidelines"),
+            ("Schmitt-Thompson Office Hours protocols users guide, distributed by ClearTriage (protocol parts, question order, dispositions).",
+             "https://www.cleartriage.com/wp-content/uploads/STCC-OH-Users-Guide.pdf"),
+            ("ClearTriage, about the Schmitt-Thompson protocols and their authors.",
+             "https://www.cleartriage.com/protocols/"),
+        ],
+        disclaimer=(
+            "Reviewed December 2026. Protocol counts and adoption figures are the "
+            "publisher's own and change each year. TULQ is not affiliated with "
+            "Schmitt-Thompson Clinical Content or any of its licensees."
+        ),
+    )
+
+
 def posts() -> list[Page]:
     return [
         post_true_cost(),
         post_triage_vs_answering(),
+        post_what_is_triage(),
+        post_schmitt_thompson(),
         post_cahps(),
         post_hhvbp(),
         post_apcm(),
@@ -1652,6 +2040,12 @@ def resources_index() -> Page:
         ("Basics", "Nurse triage vs answering service",
          "They fill the same slot and do different work. The one question that exposes which you're being sold.",
          "/resources/nurse-triage-vs-answering-service"),
+        ("Basics", "What is telephone nurse triage?",
+         "What a triage nurse does, one call from intake to disposition, and who is allowed to do it.",
+         "/resources/what-is-telephone-nurse-triage"),
+        ("Protocols", "The Schmitt-Thompson protocols",
+         "Who wrote them, After Hours against Office Hours, how one protocol works, and what to ask a vendor.",
+         "/resources/schmitt-thompson-protocols"),
         ("CAHPS", "After-hours access and hospice CAHPS",
          "Which measures it moves, which it doesn't, and the operational proxies to track meanwhile.",
          "/resources/hospice-cahps-after-hours"),
