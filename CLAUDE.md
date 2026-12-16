@@ -257,6 +257,14 @@ regulatory chain rule by rule and describing the workflow end to end. `/awv`
 therefore does not quote per-visit reimbursement and does not argue completion
 rates. `/avw`, the transposition people type, 301s to it in `care/_redirects`.
 
+A fourth page, `/resources/annual-wellness-visit-billing-guide` (added 16
+December 2026), owns the claim itself: G0438/G0439 timing, the add-ons that
+share the claim (modifier 33 and 25, G0136, G0444, G2211), the 2027 changes and a
+pre-claim checklist. It argues neither supervision nor completion rates and
+quotes no dollar amounts; it links to the pages that do. Its sibling
+`/resources/g2211-add-on-code` covers G2211 and the modifiers B1/B2 that replace
+it on 1 January 2027.
+
 That chain rests on three sections of 42 CFR, and the third one moved
 recently. Direct supervision (`410.32(b)(3)(ii)`, incorporated by
 `410.26(a)(2)`) still means immediately available throughout, but since

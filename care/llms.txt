@@ -50,6 +50,8 @@ Nurses work Schmitt-Thompson telephone triage protocols. Clinical content is rev
 - [Care Management Outsourcing for Small Practices](https://tulqhealth.com/resources/care-management-outsourcing-small-practices): Why small practices stall on CCM and APCM, what good looks like at small scale, and how to decide between hiring a coordinator and outsourcing.
 - [Who Can Perform a Medicare Annual Wellness Visit?](https://tulqhealth.com/resources/who-can-perform-annual-wellness-visit): Who may perform an AWV versus who may bill it, what direct supervision really requires, and whether a nurse can deliver the visit by telephone.
 - [How to Increase Annual Wellness Visit Completion Rates](https://tulqhealth.com/resources/increase-awv-completion-rates): Six structural fixes that move AWV completion rates, why the visit loses to sick visits, and how to do the arithmetic before starting a program.
+- [Annual Wellness Visit Billing: G0438, G0439, Add-Ons](https://tulqhealth.com/resources/annual-wellness-visit-billing-guide): Medicare annual wellness visit billing: G0438 and G0439 timing rules, modifier 33 and 25, G0136 and G0444, and the 2027 changes. Use the checklist.
+- [G2211 Add-On Code: 2026 Rules and Modifier B1 in 2027](https://tulqhealth.com/resources/g2211-add-on-code): What G2211 pays for, when it is denied, how it works with an annual wellness visit, and the January 2027 switch to modifiers B1 and B2. Read the rules.
 - [After-Hours Coverage for Critical Access Hospitals](https://tulqhealth.com/resources/critical-access-hospital-after-hours): What the CAH conditions of participation require, what they leave uncovered, and why staffing a 24/7 phone seat rarely works for a small hospital.
 
 ## Tribal and Indian health programs

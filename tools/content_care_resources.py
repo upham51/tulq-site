@@ -686,6 +686,10 @@ def post_apcm() -> Page:
     schedule billers. The mechanics differ by facility type, which is exactly where
     your MAC's guidance matters more than any general article.</p>
 
+    <p>Practitioners billing office visits can also report the visit complexity add-on
+    in the same month as care management; see
+    <a href="/resources/g2211-add-on-code">G2211, and what replaces it in 2027</a>.</p>
+
     <h2>The realistic view</h2>
 
     <p>APCM is not a windfall. At the lower tier the monthly amount is modest, and the
@@ -1290,6 +1294,10 @@ def post_who_can_perform_awv() -> Page:
     per-diem G0468 under their prospective payment system, with the standard G-codes
     reported on the claim for tracking. The clinical work is identical; the revenue
     arithmetic is not, and usually turns on visit volume rather than the per-visit rate.</p>
+
+    <p>The codes, the 12-month rules and the add-ons that can share the claim are set out
+    in our <a href="/resources/annual-wellness-visit-billing-guide">annual wellness visit
+    billing guide</a>.</p>
 """
     qa = [
         ("Can a registered nurse perform a Medicare annual wellness visit?",
@@ -1968,6 +1976,486 @@ def post_schmitt_thompson() -> Page:
     )
 
 
+
+# ══════════════════════════════════════════════════════════════════════
+# Billing code explainers (added 16 December 2026). Every rule here was
+# read on the cited CMS or Medicare contractor page on that date. Dollar
+# amounts are deliberately left out: the fee schedule lookup sits behind
+# the AMA CPT licence click-through, so the pages send readers to it.
+
+_CHECKED = "December 16, 2026"
+
+
+def post_g2211() -> Page:
+    body = """    <p>G2211 is a Medicare add-on code that pays a little more for an office or home
+    visit when the clinician is carrying the patient over time, rather than seeing them
+    once. It has been separately payable since January 1, 2024. On January 1, 2027 it
+    stops being a code: CMS turns it into <strong>modifier B1</strong>, appended to the
+    visit code itself.</p>
+
+    <div class="callout callout--teal">
+      <div class="callout-head">The short version</div>
+      <p>For dates of service through December 31, 2026, report G2211 on its own line
+      next to the visit code. From January 1, 2027, append modifier B1 to the visit code
+      instead, which raises that visit's payment by 16 percent. A second modifier, B2,
+      raises it by 32 percent and is open only to practitioners in a Medicare Shared
+      Savings Program ACO and to LEAD Model participant providers.</p>
+    </div>
+
+    <h2>What G2211 pays for</h2>
+
+    <p>CMS's descriptor calls it "visit complexity inherent to evaluation and management
+    associated with medical care services that serve as the continuing focal point for
+    all needed health care services and/or with medical care services that are part of
+    ongoing care related to a patient's single, serious condition or a complex
+    condition." It is an add-on to the office and outpatient visit codes 99202 to 99205
+    and 99211 to 99215, and since January 1, 2026 to the home or residence visit family
+    as well.</p>
+
+    <p>That descriptor describes two kinds of relationship, and either one qualifies:</p>
+
+    <ol>
+      <li><strong>The continuing focal point.</strong> The clinician is the patient's
+      home base for all needed care, which is what most primary care looks like. CMS's
+      own example is a primary care visit for sinus congestion: the visit is simple, but
+      the clinician carries the ongoing responsibility for everything else.</li>
+      <li><strong>Ongoing care for one serious or complex condition.</strong> CMS's
+      example is an infectious disease physician following a patient with HIV. No
+      specific diagnosis is required, and the code is not limited to any specialty.</li>
+    </ol>
+
+    <p>What does not qualify is a visit where the clinician has not taken, and does not
+    plan to take, ongoing responsibility for the patient. CMS has not defined
+    "longitudinal" in hours or visit counts, and it says visit frequency alone does not
+    decide it.</p>
+
+    <h2>The rules at a glance</h2>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>Question</th><th>Through Dec 31, 2026 (G2211)</th><th>From Jan 1, 2027 (B1 and B2)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>How it is reported</td><td>Separate add-on line, G2211</td><td>Modifier on the visit code itself</td></tr>
+          <tr><td>How it is paid</td><td>Its own fee schedule amount</td><td>B1 adds 16% to the visit; B2 adds 32%</td></tr>
+          <tr><td>Who can use it</td><td>Anyone who bills office or home visits</td><td>B1: no group named. B2: Shared Savings Program ACO and LEAD Model participants only</td></tr>
+          <tr><td>Visit codes</td><td>Office/outpatient; home/residence from 2026</td><td>Appended to the associated visit code</td></tr>
+          <tr><td>Patient cost sharing</td><td>Usual Part B coinsurance and deductible</td><td>Applies to the visit, now paid higher</td></tr>
+          <tr><td>RHC and FQHC</td><td>No separate payment</td><td>Confirm with your MAC</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>The 2027 column comes from CMS's fact sheet on the CY2027 Physician Fee Schedule
+    final rule. When we checked on """ + _CHECKED + """, CMS's G2211 FAQ and its MLN
+    Matters article had not yet been rewritten for the modifiers, so the detailed rules
+    below are still the best guide to when B1 applies. Watch for CMS to update them.</p>
+
+    <h2>Modifier 25 and the wellness visit</h2>
+
+    <p>This is the rule that catches most practices. Medicare denies G2211 when the visit
+    it rides on carries modifier 25, meaning another separately billed service happened
+    the same day by the same clinician. Since January 1, 2025 there is an exception:
+    G2211 is payable with a modifier 25 visit when the other service is an annual
+    wellness visit, a vaccine administration, or another Medicare Part B preventive
+    service. Since January 1, 2026 the same exception covers home visits.</p>
+
+    <p>So a patient who comes in for a subsequent annual wellness visit and also needs a
+    problem addressed can generate three lines: G0439, the visit code with modifier 25,
+    and G2211. The full set of wellness visit rules is in our
+    <a href="/resources/annual-wellness-visit-billing-guide">annual wellness visit
+    billing guide</a>.</p>
+
+    <h2>Three worked examples</h2>
+
+    <p>These illustrate the rules above. They are not coding advice for a specific
+    patient, and the 2027 versions assume CMS keeps the same circumstances when it
+    updates its guidance.</p>
+
+    <ol>
+      <li><strong>Established patient, follow-up for diabetes and hypertension, with the
+      primary care clinician who manages all of their care.</strong> In 2026: 99214 and
+      G2211. In 2027: 99214 with modifier B1, or B2 if the practice is in a Shared
+      Savings Program ACO and chooses to use it.</li>
+      <li><strong>Subsequent annual wellness visit, plus a separately identifiable
+      complaint worked up the same day.</strong> In 2026: G0439, 99213 with modifier 25,
+      and G2211, which the wellness visit exception allows.</li>
+      <li><strong>One-time urgent care visit for an ankle sprain, with no plan for ongoing
+      care.</strong> No G2211, because nobody has taken ongoing responsibility for the
+      patient.</li>
+    </ol>
+
+    <h2>Where it does not apply</h2>
+
+    <p>G2211 cannot ride on other visit families, such as inpatient, emergency department
+    or nursing facility codes. Rural health clinics and federally qualified health
+    centers receive no separate payment for it, because their visit payment is bundled;
+    the mechanics of what those clinics do bill are in
+    <a href="/resources/g0511-sunset-rhc-fqhc-billing">G0511 is gone: what health
+    centers bill now</a>. CMS has not added documentation requirements beyond the
+    visit's own, but reviewers can use the record to confirm that the visit was needed
+    and that the ongoing relationship is real, so the note should make the relationship
+    visible.</p>
+
+    <h2>G2211 alongside care management</h2>
+
+    <p>CMS says G2211 can be billed in the same month as care management services,
+    because G2211 pays for work inside the visit and care management pays for work
+    between visits. That matters for practices running
+    <a href="/resources/apcm-billing-fqhc-rhc">Advanced Primary Care Management</a> or
+    chronic care management: neither cancels the other. Both pay the practice for the
+    same thing, being the patient's continuing point of care, and both are easier to
+    earn when patients can reach a nurse between visits. That is the work TULQ's
+    <a href="/services/care-management">care management</a> and
+    <a href="/services/after-hours-nurse-triage">after-hours nurse triage</a> nurses
+    do.</p>"""
+
+    qa = [
+        ("What is the G2211 add-on code?",
+         "<p>A Medicare add-on to office, outpatient and home visit codes that recognizes "
+         "the extra complexity of being a patient's continuing point of care, or of "
+         "managing a single serious or complex condition over time. It has been "
+         "separately payable since January 1, 2024.</p>"),
+        ("Is G2211 going away in 2027?",
+         "<p>The code is. The payment is not. In the CY2027 Physician Fee Schedule final "
+         "rule, CMS moved G2211 to modifier B1, appended to the visit code, which raises "
+         "that visit's payment by 16 percent from January 1, 2027. Modifier B2 raises it "
+         "by 32 percent and is limited to Shared Savings Program ACO and LEAD Model "
+         "participants.</p>"),
+        ("Can G2211 be billed with an annual wellness visit?",
+         "<p>Yes. Medicare normally denies G2211 on a visit billed with modifier 25, but "
+         "since January 1, 2025 it allows payment when the other same-day service is an "
+         "annual wellness visit, a vaccine administration, or another Part B preventive "
+         "service.</p>"),
+        ("Does the patient pay coinsurance on G2211?",
+         "<p>Yes. The usual Part B coinsurance and deductible apply. Under the 2027 "
+         "modifiers the cost sharing applies to the higher visit amount rather than to a "
+         "separate line.</p>"),
+        ("Can a rural health clinic or FQHC bill G2211?",
+         "<p>There is no separate payment for G2211 at a rural health clinic or "
+         "federally qualified health center; it is part of the bundled visit payment. "
+         "Confirm the 2027 treatment of the modifiers with your Medicare "
+         "Administrative Contractor.</p>"),
+        ("What documentation does G2211 need?",
+         "<p>CMS has not set any documentation requirement beyond the visit's own. The "
+         "record should still support that the visit was medically necessary and show "
+         "the ongoing relationship, because reviewers may look for it.</p>"),
+    ]
+    return _post(
+        slug="g2211-add-on-code",
+        published="2026-12-16",
+        title="G2211 Add-On Code: 2026 Rules and Modifier B1 in 2027",
+        description=(
+            "What G2211 pays for, when it is denied, how it works with an annual wellness "
+            "visit, and the January 2027 switch to modifiers B1 and B2. Read the rules."
+        ),
+        eyebrow="Reimbursement",
+        h1="G2211, and <em>what replaces it in 2027.</em>",
+        deck=(
+            "The visit complexity add-on pays for being the patient's continuing point of "
+            "care. From January 1, 2027 it becomes modifier B1, worth 16 percent of the "
+            "visit it rides on."
+        ),
+        body=body,
+        reviewed=True,
+        qa=qa,
+        sources=[
+            ("CMS, HCPCS add-on code G2211 frequently asked questions (descriptor, settings, modifier 25, RHC and FQHC, cost sharing, care management).",
+             "https://www.cms.gov/files/document/hcpcs-g2211-faq.pdf"),
+            ("CMS, MLN Matters MM13473, how to use the office and outpatient E/M visit complexity add-on code G2211.",
+             "https://www.cms.gov/files/document/mm13473-how-use-office-and-outpatient-evaluation-and-management-visit-complexity-add-code-G2211.pdf"),
+            ("CMS, MLN Matters MM14315, CY2026 Physician Fee Schedule final rule summary (G2211 with home or residence visits).",
+             "https://www.cms.gov/files/document/mm14315-medicare-physician-fee-schedule-final-rule-summary-cy-2026.pdf"),
+            ("CMS, CY2027 Physician Fee Schedule final rule fact sheet, November 4, 2026 (modifiers B1 and B2).",
+             "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule"),
+            ("CMS, CY2027 Physician Fee Schedule final rule, CMS-1848-F, documents and files.",
+             "https://www.cms.gov/medicare/payment/fee-schedules/physician/federal-regulation-notices/cms-1848-f"),
+            ("Federal Register, CY2027 payment policies under the Physician Fee Schedule, 91 FR 70992, November 9, 2026.",
+             "https://www.govinfo.gov/content/pkg/FR-2026-11-09/html/2026-22743.htm"),
+            ("CMS, Physician Fee Schedule lookup (payment by locality).",
+             "https://www.cms.gov/medicare/physician-fee-schedule/search"),
+        ],
+        disclaimer=(
+            "Checked against the CMS sources above on " + _CHECKED + ". Payment "
+            "amounts vary by locality, so this page gives none; use the CMS fee schedule "
+            "lookup for yours. This is educational material, not billing or coding "
+            "advice. Confirm with your Medicare Administrative Contractor before you "
+            "bill."
+        ),
+        cta_title="Keep the relationship running between visits.",
+        cta_body=(
+            "TULQ supplies registered nurses for annual wellness visits, care management "
+            "and after-hours triage. Your practice stays the patient's continuing point "
+            "of care, and bills for it."
+        ),
+    )
+
+
+def post_awv_billing() -> Page:
+    body = """    <p>Medicare's annual wellness visit is paid at no cost to the patient, but it is
+    one of the easier claims to get wrong. For the 2025 reporting period CMS measured an
+    overpayment rate of 13.6 percent on wellness visits, a projected $152.8 million.
+    This guide sets out the codes, the timing rules, the add-ons that can go on the same
+    claim, and a check to run before the claim goes out.</p>
+
+    <h2>The three visit codes</h2>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>Code</th><th>Visit</th><th>When it can be billed</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>G0402</td><td>Initial preventive physical examination (Welcome to Medicare)</td><td>Once, within the first 12 months of Part B coverage</td></tr>
+          <tr><td>G0438</td><td>First annual wellness visit</td><td>Once per lifetime, after the first 12 months of Part B, and not within 12 months of an IPPE</td></tr>
+          <tr><td>G0439</td><td>Every later annual wellness visit</td><td>Once in a 12-month period</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>Only one of G0438 or G0439 can be billed in a 12-month period, and neither within
+    12 months of billing G0402 for the same patient. The patient pays nothing for the
+    visit when the practice accepts assignment: no deductible and no coinsurance.
+    Medicare does not cover a routine physical exam at all, which is why patients who
+    expect one are surprised by what the wellness visit leaves out.</p>
+
+    <p>Medicare pays the visit through the Physician Fee Schedule, adjusted for your
+    locality, so the amount for your practice comes from the
+    <a href="https://www.cms.gov/medicare/physician-fee-schedule/search" target="_blank" rel="noopener">CMS
+    fee schedule lookup</a> rather than from a national figure. To see what a completion
+    gap is worth across your panel, use the
+    <a href="/tools/awv-revenue-calculator">AWV revenue calculator</a>.</p>
+
+    <h2>What the record has to show</h2>
+
+    <p>A wellness visit claim stands on its documentation. CMS lists these elements for
+    the first visit (G0438):</p>
+
+    <ol>
+      <li>A health risk assessment: demographics, self-rated health, psychosocial and
+      behavioral risks, and activities of daily living.</li>
+      <li>Medical and family history, including medications and supplements.</li>
+      <li>A list of the patient's current providers and suppliers, including behavioral
+      health.</li>
+      <li>Height, weight, body mass index (or waist circumference) and blood
+      pressure.</li>
+      <li>Detection of any cognitive impairment.</li>
+      <li>A review of depression risk, using a standardized screening tool.</li>
+      <li>A review of functional ability and safety, including fall risk and
+      hearing.</li>
+      <li>A written screening schedule for the next 5 to 10 years.</li>
+      <li>A list of risk factors and conditions, with interventions recommended or under
+      way.</li>
+      <li>Personalized health advice and referrals.</li>
+      <li>A review of current opioid prescriptions, and screening for substance use
+      disorders.</li>
+    </ol>
+
+    <p>The subsequent visit (G0439) updates the same record: the health risk assessment,
+    histories, provider list, weight and blood pressure, cognitive check, screening
+    schedule and risk list, plus the opioid review and substance use screening. Advance
+    care planning and the physical activity and nutrition assessment are optional on
+    both. Our free <a href="/tools/annual-wellness-visit-worksheet">annual wellness
+    visit worksheet</a> walks through every element and builds the note.</p>
+
+    <p>CMS updated its wellness visit page in November 2026 to say that AI tools may help
+    with the health risk assessment, medication reconciliation, the screening schedule
+    and a draft prevention plan, as long as the clinician reviews them. AI cannot yet be
+    used for the measurements or the cognitive assessment.</p>
+
+    <h2>Add-ons that can go on the same claim</h2>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr><th>Code</th><th>What it is</th><th>With the wellness visit</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>99497, 99498</td><td>Advance care planning, first 30 minutes and each additional 30</td><td>Same day, same provider, modifier 33, same claim: no deductible or coinsurance</td></tr>
+          <tr><td>G0136</td><td>Physical activity and nutrition assessment, 5 to 15 minutes</td><td>Optional element; with modifier 33 on the same day, no cost sharing; at most every 6 months</td></tr>
+          <tr><td>G0444</td><td>Annual depression screening, 5 to 15 minutes</td><td>Not with the first wellness visit or the IPPE</td></tr>
+          <tr><td>99202 to 99215</td><td>A separate problem-oriented visit</td><td>Modifier 25 on the visit; normal cost sharing applies</td></tr>
+          <tr><td>G2211</td><td>Visit complexity add-on</td><td>Payable with a modifier 25 visit on a wellness visit day</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p><strong>Advance care planning.</strong> The cost sharing waiver applies once a year,
+    when the planning happens on the wellness visit day, by the same provider, billed
+    with modifier 33 on the same claim. If the wellness visit itself is denied for
+    frequency, the patient owes the deductible and coinsurance on the planning. There is
+    no limit on how often advance care planning can be reported, but the note must show
+    that the conversation was voluntary, what was explained, who was there, and how
+    long it took.</p>
+
+    <p><strong>G0136 changed for 2026.</strong> It used to be the social determinants of
+    health risk assessment. For 2026 CMS rewrote it as a standardized, evidence-based
+    assessment of physical activity and nutrition, so a practice still billing it for
+    housing or food insecurity questions is billing the old service.</p>
+
+    <p><strong>Depression screening.</strong> G0444 must be furnished in a primary care
+    setting with staff-assisted depression care supports in place. The Medicare
+    contractor guidance we checked bars it only alongside the first wellness visit and
+    the IPPE, both of which already include a depression review.</p>
+
+    <p><strong>A problem visit on the same day.</strong> If the patient raises a problem
+    that needs a separately identifiable, medically necessary evaluation, bill the
+    visit code with modifier 25. The patient owes cost sharing on that part. The
+    <a href="/resources/g2211-add-on-code">G2211 add-on</a> can go with it, which is
+    one of the few modifier 25 situations where it pays.</p>
+
+    <h2>What changes on January 1, 2027</h2>
+
+    <p>Two changes in the CY2027 Physician Fee Schedule final rule touch wellness visit
+    days. First, G2211 becomes modifier B1 on the visit code. Second, CMS created
+    <strong>G0572 and G0573</strong> for advance care planning delivered by clinical
+    staff, such as a registered nurse, under the direct supervision of the billing
+    practitioner, which can be met by real-time audio and video. From then on 99497 and
+    99498 cover only time the billing practitioner personally spends.</p>
+
+    <p>That matters for any practice where a nurse runs the wellness visit. When we
+    checked on """ + _CHECKED + """, CMS's wellness visit page still described the
+    modifier 33 waiver in terms of 99497 and 99498, and we found no CMS guidance on
+    whether the waiver extends to the new staff codes. Confirm it with your Medicare
+    Administrative Contractor before your first 2027 claims.</p>
+
+    <h2>Telehealth and health centers</h2>
+
+    <p>Medicare pays G0438 and G0439 when they are furnished by telehealth. Under current
+    law, patients can receive Medicare telehealth anywhere in the country, including
+    audio-only in their homes, through December 31, 2027. Who may perform the visit,
+    and the supervision a nurse-performed visit needs, are covered in
+    <a href="/resources/who-can-perform-annual-wellness-visit">who can perform an annual
+    wellness visit</a>, and the whole regulatory chain in
+    <a href="/awv">our plain-English walkthrough</a>.</p>
+
+    <p>Federally qualified health centers report G0468 for a visit that includes a
+    wellness visit or IPPE, and health centers are paid for advance care planning
+    through their bundled rate rather than separately. No specific diagnosis code is
+    required on a wellness visit claim; use one consistent with the visit.</p>
+
+    <h2>Check before the claim goes out</h2>
+
+    <p>Print this list and run it against the chart. Each line answers a question a
+    reviewer will ask.</p>
+
+    <ol>
+      <li>The patient is past the first 12 months of Part B, and has had no IPPE or
+      wellness visit in the last 12 months.</li>
+      <li>The code matches the visit: G0438 only if the patient has never had one,
+      G0439 otherwise.</li>
+      <li>The health risk assessment is in the record, completed or updated.</li>
+      <li>Weight and blood pressure are recorded, plus height and body mass index on a
+      first visit.</li>
+      <li>The cognitive check and the depression review are documented.</li>
+      <li>The written screening schedule and personalized advice were given to the
+      patient.</li>
+      <li>Any advance care planning carries modifier 33 and is on the same claim, with
+      the time and who was present.</li>
+      <li>Any problem-oriented visit carries modifier 25 and has its own separately
+      documented problem.</li>
+      <li>The performing clinician, and the supervision for a nurse-performed visit, are
+      documented.</li>
+    </ol>
+
+    <h2>Where TULQ fits</h2>
+
+    <p>TULQ supplies compact-licensed registered nurses who complete annual wellness
+    visits by telephone and hand back finished documentation, element by element. Your
+    practice supervises and bills, which is how the benefit is designed. Details are on
+    our <a href="/services/medicare-annual-wellness-visits">annual wellness visit
+    service page</a>.</p>"""
+
+    qa = [
+        ("What is the difference between G0438 and G0439?",
+         "<p>G0438 is the first annual wellness visit, billable once in the patient's "
+         "lifetime. G0439 is every wellness visit after that, billable once in a 12-month "
+         "period. Neither can be billed within 12 months of the Welcome to Medicare "
+         "visit, G0402.</p>"),
+        ("Does the patient pay anything for an annual wellness visit?",
+         "<p>No, when the practice accepts assignment: Medicare waives the deductible and "
+         "the coinsurance. If a separate problem-oriented visit is billed the same day "
+         "with modifier 25, the patient owes the usual cost sharing on that part.</p>"),
+        ("Can advance care planning be billed with the wellness visit?",
+         "<p>Yes. Bill 99497, and 99498 if it runs long, on the same claim with modifier "
+         "33, on the same day and by the same provider, and the patient owes nothing for "
+         "it. The waiver applies once a year. From January 1, 2027, planning done by "
+         "clinical staff moves to the new codes G0572 and G0573; confirm with your MAC "
+         "whether the waiver covers them.</p>"),
+        ("Was G0136 deleted for 2026?",
+         "<p>No, it was rewritten. It is no longer the social determinants of health "
+         "risk assessment. Since 2026 it describes a standardized, evidence-based "
+         "physical activity and nutrition assessment of 5 to 15 minutes, billable at "
+         "most every 6 months, and it is an optional element of the wellness visit.</p>"),
+        ("Can a nurse do the annual wellness visit by phone?",
+         "<p>A registered nurse can perform it under a physician's direct supervision, "
+         "which since 2026 can be met by real-time audio and video. Medicare pays the "
+         "wellness visit codes by telehealth, and audio-only telehealth to the home is "
+         "allowed through December 31, 2027 under current law. The practice remains the "
+         "biller.</p>"),
+        ("How much does Medicare pay for an annual wellness visit?",
+         "<p>It depends on your locality, because the Physician Fee Schedule adjusts "
+         "every amount geographically. Look up G0438 and G0439 for your area in the CMS "
+         "fee schedule lookup, then use our AWV revenue calculator to see what your "
+         "completion gap is worth.</p>"),
+    ]
+    return _post(
+        slug="annual-wellness-visit-billing-guide",
+        published="2026-12-16",
+        title="Annual Wellness Visit Billing: G0438, G0439, Add-Ons",
+        description=(
+            "Medicare annual wellness visit billing: G0438 and G0439 timing rules, "
+            "modifier 33 and 25, G0136 and G0444, and the 2027 changes. Use the checklist."
+        ),
+        eyebrow="Wellness visits",
+        h1="Billing the annual wellness visit, <em>line by line.</em>",
+        deck=(
+            "The codes, the 12-month rules, the add-ons that can share the claim, what "
+            "changes in January 2027, and a check to run before the claim goes out."
+        ),
+        body=body,
+        reviewed=True,
+        qa=qa,
+        sources=[
+            ("CMS, Annual Wellness Visit (codes, elements, add-ons, modifier 33 and 25, telehealth), updated November 25, 2026.",
+             "https://www.cms.gov/medicare/coverage/preventive-services/medicare-wellness-visits/annual-wellness-visit"),
+            ("CMS, Medicare Wellness Visits (IPPE, AWV and routine physical compared), updated December 8, 2026.",
+             "https://www.cms.gov/medicare/coverage/preventive-services/medicare-wellness-visits"),
+            ("CMS, Medicare provider compliance tips: annual wellness visits (2025 improper payment rate).",
+             "https://www.cms.gov/training-education/medicare-learning-networkr-mln/compliance/medicare-provider-compliance-tips/annual-wellness-visits"),
+            ("CMS, Advance Care Planning MLN fact sheet, MLN909289, March 2026.",
+             "https://www.cms.gov/files/document/mln-advanced-care-planning.pdf"),
+            ("CMS, MLN Matters MM14315, CY2026 Physician Fee Schedule final rule summary (G0136 descriptor).",
+             "https://www.cms.gov/files/document/mm14315-medicare-physician-fee-schedule-final-rule-summary-cy-2026.pdf"),
+            ("First Coast Service Options (Medicare contractor), revision to HCPCS code G0136, March 25, 2026.",
+             "https://medicare.fcso.com/coding-evaluation-and-management/revision-social-determinants-health-risk-assessment-hcpcs-code"),
+            ("Noridian Healthcare Solutions (Medicare contractor), depression screening G0444.",
+             "https://med.noridianmedicare.com/web/jfb/topics/preventive-services/depression-screening"),
+            ("CMS, HCPCS add-on code G2211 frequently asked questions (modifier 25 and wellness visits).",
+             "https://www.cms.gov/files/document/hcpcs-g2211-faq.pdf"),
+            ("CMS, CY2027 Physician Fee Schedule final rule fact sheet, November 4, 2026 (G0572, G0573, modifiers B1 and B2).",
+             "https://www.cms.gov/newsroom/fact-sheets/calendar-year-cy-2027-medicare-physician-fee-schedule-final-rule"),
+            ("CMS, Medicare telehealth FAQ, updated October 9, 2026.",
+             "https://www.cms.gov/files/document/telehealth-faq-updated-10-09-2026.pdf"),
+            ("CMS, Physician Fee Schedule lookup (payment by locality).",
+             "https://www.cms.gov/medicare/physician-fee-schedule/search"),
+        ],
+        disclaimer=(
+            "Checked against the CMS and Medicare contractor sources above on "
+            + _CHECKED + ". Payment amounts vary by locality, so this page gives none. "
+            "This is educational material, not billing or coding advice. Confirm "
+            "current rules with your Medicare Administrative Contractor before you bill."
+        ),
+        cta_title="Wellness visits, done by a nurse, documented properly.",
+        cta_body=(
+            "TULQ nurses complete the visit by telephone and hand back every element "
+            "documented. Your practice supervises and bills. Tell us your panel size and "
+            "we will show you what the gap is worth."
+        ),
+    )
+
+
 def posts() -> list[Page]:
     return [
         post_true_cost(),
@@ -1982,6 +2470,8 @@ def posts() -> list[Page]:
         post_cm_small_practices(),
         post_who_can_perform_awv(),
         post_awv_completion(),
+        post_awv_billing(),
+        post_g2211(),
         post_cah(),
     ]
 
@@ -2066,6 +2556,9 @@ def resources_index() -> Page:
         ("Reimbursement", "APCM billing at an FQHC or RHC",
          "G0556, G0557, G0558: what changed, who can bill, and where 24/7 access fits.",
          "/resources/apcm-billing-fqhc-rhc"),
+        ("Reimbursement", "The G2211 add-on code, and modifier B1 in 2027",
+         "When the visit complexity add-on pays, when it is denied, and what changes on January 1, 2027.",
+         "/resources/g2211-add-on-code"),
         ("Small practices", "Care management outsourcing for small practices",
          "Why small practices stall on CCM and APCM, what good looks like at small scale, and the honest build-or-buy.",
          "/resources/care-management-outsourcing-small-practices"),
@@ -2077,6 +2570,9 @@ def resources_index() -> Page:
         ("Rules", "Who can perform an annual wellness visit?",
          "Who may perform it against who may bill it, what direct supervision actually requires, and whether a nurse can do it by phone.",
          "/resources/who-can-perform-annual-wellness-visit"),
+        ("Billing", "Annual wellness visit billing guide",
+         "G0438 and G0439 timing, the add-ons that share the claim, the 2027 changes, and a pre-claim checklist.",
+         "/resources/annual-wellness-visit-billing-guide"),
         ("Playbook", "How to increase AWV completion rates",
          "Six structural fixes, why the visit loses to sick visits, and how to do the arithmetic before starting a program.",
          "/resources/increase-awv-completion-rates"),
