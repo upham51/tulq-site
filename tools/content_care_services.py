@@ -451,7 +451,7 @@ def page_triage() -> LandingPage:
                 wide=True,
             )
             + "\n" + note(
-                "<p><strong>What we will not tell you.</strong> TULQ is launching in 2026. We do "
+                "<p><strong>What we will not tell you.</strong> TULQ is pre-launch and has not yet taken a call. We do "
                 "not have an average speed to answer, a call resolution rate, or a client list "
                 "to quote you, and we are not going to borrow an industry figure and imply it is "
                 "ours. What we will do is write a service level into the contract and be held "

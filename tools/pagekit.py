@@ -268,7 +268,7 @@ def _byline(page: Page) -> str:
 def _cta(page: Page) -> str:
     title = page.cta_title or "Talk to the people who built the line."
     body = page.cta_body or (
-        "TULQ is launching in 2026. If you are scoping coverage, responding to a "
+        "TULQ is pre-launch and has not yet taken a call. If you are scoping coverage, responding to a "
         "solicitation, or just want to know what this would look like for your "
         "organization, we would like to hear from you."
     )

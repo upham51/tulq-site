@@ -2611,7 +2611,7 @@ _COMPARE_DISCLAIMER = (
 
 _PRELAUNCH = """    <div class="callout callout--amber">
       <div class="callout-head">Where we are, stated plainly</div>
-      <p>TULQ is launching in 2026. We do not have an operating history, call volume
+      <p>TULQ is pre-launch and has not yet taken a call. We do not have an operating history, call volume
       statistics, or client references at scale, and a comparison that implied
       otherwise would be worth nothing to you. What you can evaluate today is the
       clinical model, our director's credentials, licensure, protocol standard,
@@ -2739,7 +2739,7 @@ def compare_intellatriage() -> Page:
     mid-sized or large hospice looking for a proven vendor with references in your
     segment, it belongs on your list.</p>"""
 
-    rows = """          <tr><td>Founded</td><td>2008</td><td>Launching 2026</td></tr>
+    rows = """          <tr><td>Founded</td><td>2008</td><td>Pre-launch</td></tr>
           <tr><td>Operating scale</td><td class="tick">640,000+ calls in 2024, per its own reporting</td><td class="cross">Pre-launch</td></tr>
           <tr><td>Licensed RNs on first call</td><td class="tick">Yes</td><td class="tick">Yes</td></tr>
           <tr><td>Protocol standard</td><td class="tick">Schmitt-Thompson</td><td class="tick">Schmitt-Thompson</td></tr>
@@ -2915,7 +2915,7 @@ def compare_accessnurse() -> Page:
     difference is that its community health center offering is one vertical among many,
     while the rural safety net is one of two things we are built for.</p>"""
 
-    rows = """          <tr><td>Founded</td><td>1996</td><td>Launching 2026</td></tr>
+    rows = """          <tr><td>Founded</td><td>1996</td><td>Pre-launch</td></tr>
           <tr><td>Provider base</td><td class="tick">20,000+ providers, per its own reporting</td><td class="cross">Pre-launch</td></tr>
           <tr><td>Licensed RNs on first call</td><td class="tick">Yes</td><td class="tick">Yes</td></tr>
           <tr><td>Multi-state licensure</td><td class="tick">All 50 states</td><td>Scoped to each engagement's service area</td></tr>
@@ -3039,7 +3039,7 @@ def compare_chartspan() -> Page:
     on this page is an argument that it is not.</p>"""
 
     rows = """          <tr><td>Model</td><td>Full-service outsourced CCM at national scale</td><td>Nurse staffing for care management, triage, and wellness visits</td></tr>
-          <tr><td>Operating history</td><td class="tick">Established, with named client references</td><td class="cross">Launching 2026, no references at scale</td></tr>
+          <tr><td>Operating history</td><td class="tick">Established, with named client references</td><td class="cross">Pre-launch, no references at scale</td></tr>
           <tr><td>Enrollment</td><td class="tick">ChartSpan identifies and enrols; you approve the list</td><td>We enrol against the list you approve, same shape</td></tr>
           <tr><td>Where the note lives</td><td>ChartSpan platform, with billing review tooling</td><td class="tick">Your own record, under a signed BAA</td></tr>
           <tr><td>Programs covered</td><td class="tick">CCM, APCM, wellness visits, quality programs</td><td>CCM, APCM, PCM, TCM, wellness visits, plus after-hours triage</td></tr>
@@ -3151,7 +3151,7 @@ def compare_signallamp() -> Page:
           <tr><td>State-licensed to the patient</td><td class="tick">Yes</td><td class="tick">Yes, compact plus single-state where needed</td></tr>
           <tr><td>How the vendor is paid</td><td>Described as a revenue-share against existing CPT codes</td><td class="tick">Flat fee per enrolled patient, never a percentage</td></tr>
           <tr><td>Typical customer</td><td>Health systems and large groups</td><td class="tick">Small, rural, and independent practices</td></tr>
-          <tr><td>Operating history</td><td class="tick">Established, with published outcome data</td><td class="cross">Launching 2026</td></tr>
+          <tr><td>Operating history</td><td class="tick">Established, with published outcome data</td><td class="cross">Pre-launch</td></tr>
           <tr><td>Corporate status</td><td>Now part of Tellihealth; CCM runs as signalCCM</td><td>Independent, nurse-led</td></tr>
           <tr><td>After-hours nurse triage</td><td class="cross">Not the core offering</td><td class="tick">A standalone service on Schmitt-Thompson protocols</td></tr>
           <tr><td>Annual wellness visits</td><td class="cross">Not published as a service line</td><td class="tick">Telephone AWVs, priced per completed visit</td></tr>"""
@@ -3175,7 +3175,7 @@ def compare_signallamp() -> Page:
          "are not actually enrolled and actually managed, you stop paying us. That gives "
          "you the same alignment without tying our fee to your Medicare receipts.</p>"),
         ("They publish a 63 percent reduction in ED utilization. What do you publish?",
-         "<p>Nothing, because we have nothing yet. TULQ is launching in 2026, and "
+         "<p>Nothing, because we have nothing yet. TULQ is pre-launch and has not yet taken a call, and "
          "borrowing an industry figure to imply it is ours would be the first dishonest "
          "thing on this site. If published outcome data is what decides your evaluation, "
          "that is a real point in their favour and you should weigh it.</p>"),

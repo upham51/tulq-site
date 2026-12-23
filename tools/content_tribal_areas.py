@@ -321,12 +321,12 @@ def _area_page(area: dict) -> Page:
         title=f"{name} Area IHS Nurse Advice Line | TULQ",
         description=(
             f"Nurse advice line coverage for IHS facilities and tribal health programs "
-            f"in the {name} Area. Answered live by RNs, 24/7. Talk to our team."
+            f"in the {name} Area. Built to be answered live by RNs, 24/7. Talk to our team."
         ),
         eyebrow=f"{name} Area",
         h1=f"Nurse advice line coverage in the <em>{name} Area.</em>",
         deck=(
-            f"The {name} Area covers {area['states']}. TULQ provides 24/7 telephone "
+            f"The {name} Area covers {area['states']}. TULQ is building 24/7 telephone "
             f"nurse triage for the IHS service units, 638 tribal health programs, and "
             f"Urban Indian Organizations that serve it."
         ),
@@ -392,8 +392,8 @@ def _area_page(area: dict) -> Page:
              "https://uscode.house.gov/view.xhtml?req=granuleid:USC-prelim-title25-section5301&num=0&edition=prelim"),
     ], disclaimer=(
         "Facility lists are illustrative, drawn from public IHS materials, and change "
-        "over time as programs move between IHS and tribal operation. TULQ is launching "
-        "in 2026; this page describes intended coverage, not past contract performance."
+        "over time as programs move between IHS and tribal operation. TULQ is pre-launch "
+        "and has not yet taken a call; this page describes intended coverage, not past contract performance."
     ))}"""
 
     page.schema = [

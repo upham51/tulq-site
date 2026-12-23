@@ -9,6 +9,11 @@ re-run replaces it rather than adding a second copy. build-pages.py runs
 this after mirror-tribal.py and before stamp-assets.py; hand-written pages
 get it the same way.
 
+The free tools under care/tools/ are left out on purpose: both tell the
+visitor that nothing they enter is sent anywhere, so they carry no
+analytics. A write strips the tag from them if it is there, and --check
+fails if either one has it.
+
     python3 tools/inject-analytics.py           # write
     python3 tools/inject-analytics.py --check   # exit 1 if any page lacks it
 """
@@ -37,13 +42,30 @@ gtag('config', '{GA_ID}', {{ allow_google_signals: false, allow_ad_personalizati
 EXISTING = re.compile(r"<!-- ga4:start -->.*?<!-- ga4:end -->\n?", re.S)
 
 
+# Pages that promise nothing leaves the browser. No analytics here.
+EXCLUDE = (SITE / "tools",)
+
+
+def excluded(p: Path) -> bool:
+    return any(p.is_relative_to(d) for d in EXCLUDE)
+
+
 def pages() -> list[Path]:
-    return sorted(p for p in SITE.rglob("*.html"))
+    return sorted(p for p in SITE.rglob("*.html") if not excluded(p))
 
 
 def main() -> int:
     check = "--check" in sys.argv
-    missing, changed = [], 0
+    missing, changed, stray = [], 0, []
+    for p in sorted(p for p in SITE.rglob("*.html") if excluded(p)):
+        html = p.read_text(encoding="utf-8")
+        new = EXISTING.sub("", html)
+        if new != html:
+            if check:
+                stray.append(str(p.relative_to(ROOT)))
+            else:
+                p.write_text(new, encoding="utf-8")
+                changed += 1
     for p in pages():
         html = p.read_text(encoding="utf-8")
         if "</head>" not in html:
@@ -56,8 +78,11 @@ def main() -> int:
                 p.write_text(new, encoding="utf-8")
                 changed += 1
     if check:
+        if stray:
+            print("analytics tag must not be on:\n  " + "\n  ".join(stray))
         if missing:
             print("analytics tag missing or stale on:\n  " + "\n  ".join(missing))
+        if stray or missing:
             return 1
         print("analytics tag present on every page")
         return 0

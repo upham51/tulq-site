@@ -33,7 +33,7 @@ def pillar_tribal_ihs() -> Page:
         title="IHS Nurse Advice Line for Tribal Health | TULQ",
         description=(
             "A 24/7 nurse advice line for IHS service units, 638 tribal health programs, "
-            "and Urban Indian Organizations. Answered live by licensed RNs. Talk to us."
+            "and Urban Indian Organizations. Built to be answered live by licensed RNs. Talk to us."
         ),
         eyebrow="Tribal health &amp; IHS",
         h1="A nurse line built for <em>Indian Country.</em>",
@@ -273,7 +273,7 @@ def pillar_tribal_ihs() -> Page:
         ("Schmitt-Thompson telephone triage protocols.",
              "https://www.stcc-triage.com/"),
     ], disclaimer=(
-        "TULQ is launching in 2026. Nothing on this page describes contract "
+        "TULQ is pre-launch and has not yet taken a call. Nothing on this page describes contract "
         "performance or call volumes we have not yet delivered. Service-population "
         "figures are drawn from published IHS program materials and change over time."
     ))}"""
@@ -707,7 +707,7 @@ def pillar_contracting_officers() -> Page:
     ], disclaimer=(
         "Solicitation details are summarized from public SAM.gov postings and were "
         "accurate as posted; notices are amended, cancelled, and superseded. Always "
-        "work from the current notice. TULQ is launching in 2026 and this page "
+        "work from the current notice. TULQ is pre-launch, has not yet taken a call, and this page "
         "describes capability and corporate status, not past contract performance."
     ))}"""
 

@@ -79,7 +79,7 @@ def pillar_home_health() -> Page:
          "acute-care utilization.</p>"),
         ("How fast do calls get answered?",
          "<p>Our model is answer-on-connect rather than queue-and-callback. TULQ is "
-         "launching in 2026, so we are not going to quote you an average speed to "
+         "pre-launch and has not yet taken a call, so we are not going to quote you an average speed to "
          "answer we have not yet measured, but it is a fair thing to write into "
          "a contract as a service level, and we are happy to have it there.</p>"),
         ("Can you document into our EMR?",
@@ -259,7 +259,7 @@ def pillar_home_health() -> Page:
 
     <div class="callout">
       <div class="callout-head">The honest caveat</div>
-      <p>TULQ is launching in 2026. We do not have a decade of call volume statistics
+      <p>TULQ is pre-launch and has not yet taken a call. We do not have a decade of call volume statistics
       to show you, and any vendor comparison we published that pretended otherwise
       would be worthless. What we can be evaluated on today is the clinical model, our
       director's credentials, licensure, protocol standard, escalation design, and
@@ -302,7 +302,7 @@ def pillar_home_health() -> Page:
     ], disclaimer=(
         "Quality program requirements change annually. Verify current measure "
         "specifications and effective dates against CMS guidance before relying on "
-        "them. TULQ is launching in 2026; this page describes the service model, not "
+        "them. TULQ is pre-launch and has not yet taken a call; this page describes the service model, not "
         "past contract performance."
     ))}"""
 
@@ -687,7 +687,7 @@ def page_hospice() -> Page:
     ], disclaimer=(
         "Conditions of Participation and published survey figures change. Verify "
         "against the current CFR and CMS guidance before relying on them. TULQ is "
-        "launching in 2026; this page describes the service model, not past contract "
+        "pre-launch and has not yet taken a call; this page describes the service model, not past contract "
         "performance."
     ))}"""
 

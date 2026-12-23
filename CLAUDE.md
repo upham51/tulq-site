@@ -294,6 +294,10 @@ Adding a fifth page that overlaps an existing one is the failure mode to avoid.
 
 ## Keys & credentials
 
-- **Web3Forms access key**: `e35bd9a3-dae5-489d-930c-8ce8971006f3`
-  - Used in `index.html` for the contact form submission
-  - Free tier, submissions go to the owner's email registered at web3forms.com
+- **Web3Forms access key**: public by design. It sits in the HTML of both
+  `contact.html` pages, where any visitor can read it, and it can only submit
+  the form to the inbox registered at web3forms.com. Both forms carry the
+  Web3Forms `botcheck` honeypot, a hidden checkbox that bots tick and people
+  never see.
+- **Real secrets never go in this repo.** It is public. API keys, tokens and
+  passwords live in the hosting or tool settings, never in a committed file.
