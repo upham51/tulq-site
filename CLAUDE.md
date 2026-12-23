@@ -1,5 +1,13 @@
 # TULQ Site
 
+## Context docs and the verify skill (23 December 2026)
+
+1. Before building, read `docs/PRODUCT.md` (what the site is for and its rules) and `docs/DESIGN.md` (the look, read from the real CSS). Where this file is more specific, this file wins.
+2. This repo is public, so it has no security doc or threat model on purpose. Do not add one, and never commit secrets, pricing models, prospect names, internal notes or personal contact details.
+3. There is no `docs/VOCAB.md` yet. Use the terms in this file and `docs/PRODUCT.md`.
+4. Before calling anything done, run the verify skill in `.claude/skills/verify/SKILL.md`: the four checks from `.github/workflows/check.yml`, the journeys your change touches, and screenshots for anything visual.
+5. When a change makes one of these docs wrong, update the doc in the same pull request.
+
 ## Domains
 
 **Since 5 December 2026 tulqhealth.com is the one domain for search.** Jayson
