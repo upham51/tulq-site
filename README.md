@@ -113,7 +113,6 @@ Everything is in two flat HTML files with all styles inlined — no framework, n
 
 ### Common edits
 
-- **Update phone / email** — search for `206-420-9055` in `index.html`, or `upham51@gmail.com`
 - **Update bios** — see the `<article class="leader">` blocks in `index.html`
 - **Update the hero photo** — replace the URL inside `.hero-photo` (currently a Pexels-hosted image by Tessy Agbonome)
 - **Update the "Who we serve" photo** — same pattern inside `.serve-photo`

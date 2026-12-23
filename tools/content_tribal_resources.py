@@ -959,7 +959,7 @@ def compare_tribal() -> Page:
          "infrastructure and long track records. The argument on this page is about "
          "fit for a specific buyer, not about competence.</p>"),
         ("What can TULQ not claim yet?",
-         "<p>Operating history. TULQ is launching in 2026. We have no call volume "
+         "<p>Operating history. TULQ is pre-launch and has not yet taken a call. We have no call volume "
          "statistics, no client references at scale, and no multi-year uptime record, "
          "and any comparison that pretended otherwise would be worthless to you. What "
          "we can be measured on today is corporate structure, clinical leadership "
@@ -1039,7 +1039,7 @@ def compare_tribal() -> Page:
           <tr>
             <td>Operating history</td>
             <td class="tick">15&ndash;25+ years, large call volumes, references at scale</td>
-            <td class="cross">Launching 2026: no operating history</td>
+            <td class="cross">Pre-launch: no operating history</td>
           </tr>
           <tr>
             <td>Licensed RNs on first call</td>
