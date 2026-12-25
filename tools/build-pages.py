@@ -13,6 +13,8 @@ changes in the tools/content_*.py modules.
 
 from __future__ import annotations
 
+import re
+import subprocess
 import sys
 from datetime import date
 from pathlib import Path
@@ -101,6 +103,45 @@ def canonical_path(page: Page) -> str:
     return "/" + slug
 
 
+def committed(rel: str) -> str:
+    """A file as of the last commit, or "" when it is new or git is missing."""
+    try:
+        r = subprocess.run(["git", "show", f"HEAD:{rel}"], cwd=ROOT, capture_output=True)
+    except OSError:
+        return ""
+    return r.stdout.decode("utf-8", "replace") if r.returncode == 0 else ""
+
+
+def without_stamps(html: str) -> str:
+    """Page text minus the ?v= hashes, which change on every CSS edit."""
+    return re.sub(r"\?v=[0-9a-f]+", "", html)
+
+
+def date_sitemap(site) -> None:
+    """Keep each page's lastmod unless the page itself changed.
+
+    write_sitemap() stamps today's date on every entry. Google ignores lastmod
+    on a site where every page claims to change with every build, so once all
+    pages are final, any page identical to the last commit gets the date that
+    commit's sitemap gave it.
+    """
+    out = site.out_dir / "sitemap.xml"
+    old = dict(re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",
+                          committed(out.relative_to(ROOT).as_posix())))
+
+    def entry(m: re.Match) -> str:
+        path = m[2][len(site.base):].lstrip("/")
+        page = site.out_dir / (path + "index.html" if path == "" or path.endswith("/")
+                               else path + ".html")
+        same = page.exists() and without_stamps(page.read_text(encoding="utf-8")) == \
+            without_stamps(committed(page.relative_to(ROOT).as_posix()))
+        return m[1] + m[2] + m[3] + (old.get(m[2], TODAY) if same else TODAY)
+
+    text = re.sub(r"(<loc>)([^<]+)(</loc>\s*<lastmod>)[^<]+", entry,
+                  out.read_text(encoding="utf-8"))
+    out.write_text(text, encoding="utf-8")
+
+
 def write_sitemap(site, pages: list[Page]) -> Path:
     entries: list[tuple[str, str, str]] = []
     for path, priority, freq in STATIC[site.key]:
@@ -170,7 +211,6 @@ def main() -> int:
     print("  mirrored pages.css into care/")
 
     # tulq.health redirects to tulqhealth.com/tribal/: copy the tribal pages there.
-    import subprocess
     rc = subprocess.call([sys.executable, str(Path(__file__).parent / "mirror-tribal.py")])
     if rc:
         return rc
@@ -189,7 +229,13 @@ def main() -> int:
     # carry a content hash or CSS edits never reach a returning visitor.
     print()
     rc = subprocess.call([sys.executable, str(Path(__file__).parent / "stamp-assets.py")])
-    return rc
+    if rc:
+        return rc
+
+    # Last, because it compares the finished pages with the last commit.
+    for site in (TRIBAL, CARE):
+        date_sitemap(site)
+    return 0
 
 
 if __name__ == "__main__":
