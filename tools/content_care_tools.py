@@ -66,7 +66,7 @@ CALC_CSS = """
 }
 .calc-legend {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
-  text-transform: uppercase; color: rgba(232,228,216,.55);
+  text-transform: uppercase; color: rgba(232,228,216, 0.62);
   padding-bottom: 13px; margin-bottom: 22px; border-bottom: 1px solid var(--rule-dark);
 }
 .calc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
@@ -105,7 +105,7 @@ CALC_CSS = """
   width: 19px; height: 19px; border-radius: 50%; background: var(--basalt);
   border: 2px solid var(--amber); cursor: pointer;
 }
-.calc-hint { font-size: 12.5px; color: rgba(232,228,216,.5); margin-top: 8px; line-height: 1.5; }
+.calc-hint { font-size: 12.5px; color: rgba(232,228,216, 0.62); margin-top: 8px; line-height: 1.5; }
 
 .calc-headline {
   text-align: center; padding: 40px 30px; border-radius: 4px;
@@ -114,7 +114,7 @@ CALC_CSS = """
 }
 .calc-headline-lab {
   font-family: var(--mono); font-size: 10.5px; letter-spacing: .16em;
-  text-transform: uppercase; color: rgba(232,228,216,.6);
+  text-transform: uppercase; color: rgba(232,228,216, 0.62);
 }
 .calc-headline-val {
   font-family: var(--mono); font-weight: 600; font-size: clamp(40px, 8vw, 66px);
@@ -131,7 +131,7 @@ CALC_CSS = """
 }
 .calc-stat-lab {
   font-family: var(--mono); font-size: 9.5px; letter-spacing: .14em;
-  text-transform: uppercase; color: rgba(232,228,216,.5);
+  text-transform: uppercase; color: rgba(232,228,216, 0.62);
 }
 .calc-stat-val {
   font-family: var(--mono); font-size: 25px; font-weight: 600; margin-top: 7px;
@@ -139,7 +139,7 @@ CALC_CSS = """
 }
 .calc-stat-val.is-gold { color: var(--amber); }
 .calc-stat-val.is-teal { color: var(--river-tolt); }
-.calc-stat-note { font-size: 12px; color: rgba(232,228,216,.45); margin-top: 6px; line-height: 1.45; }
+.calc-stat-note { font-size: 12px; color: rgba(232,228,216, 0.62); margin-top: 6px; line-height: 1.45; }
 """
 
 CALC_JS = """

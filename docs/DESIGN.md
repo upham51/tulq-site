@@ -26,14 +26,15 @@ Warm cream daylight sections alternating with dark basalt sections, each dark ba
 | `--basalt-lift` | `#2a3739` | higher dark surface |
 | `--ink` | `#1f2a2a` | body text on cream |
 | `--ink-soft` | `#4a5555` | secondary text on cream |
-| `--ink-mute` | `#8a9292` | quiet labels only |
+| `--ink-mute` | `#5e6666` | quiet labels and small print on cream |
 | `--rule` | `#e6dfd3` | hairlines on cream |
 | `--teal-deep` | `#0f5f53` | links and actions on cream |
 | `--teal` | `#1c7a6a` | accents |
 | `--cedar` | `#3a5a4a` | accents |
 | `--river-tolt` | `#a8c8c4` | eyebrows and accents on dark |
 | `--river-snoq` | `#6b8a96` | accents |
-| `--amber` | `#d98a4a` | the warm accent, used sparingly |
+| `--amber` | `#d98a4a` | the warm accent, used sparingly; on cream, shapes and rules only, never small text |
+| `--amber-ink` | `#9a5a22` | amber for small text on cream |
 
 `pages.css` shares the cream, ink, rule, amber, basalt and fog values and adds `--bg-sink #f0ebe1`, `--teal-wash #d7ece6`, `--teal-tint #eaf4f1` and `--amber-wash #f5e2cf`. Note that its `--teal` is `#1f8a7a`, not the `#1c7a6a` of `styles.css`.
 
@@ -83,10 +84,11 @@ The "How the line works" section in `index.html` carries its own scoped block (`
 
 ## Accessibility floor
 
-1. Body text at least 4.5 to 1. Measured on cream `#f5f1ea`: ink 13.1, ink-soft 6.9, teal-deep 6.7 and `styles.css` teal 4.6 pass; `pages.css` teal `#1f8a7a` is 3.75, ink-mute 2.8 and amber 2.4 do not, so keep those off small text on cream. On basalt, fog (12.2), river-tolt (8.6) and amber (5.7) pass.
-2. Keyboard focus is visible (`:focus-visible` on FAQ summaries and route cards); never remove an outline without replacing it.
-3. Every image has width and height (no layout shift) and alt text, or empty alt when decorative.
-4. Reduced motion is respected everywhere.
+1. Text at least 4.5 to 1. Measured on cream `#f5f1ea`: ink 13.1, ink-soft 6.9, teal-deep 6.7, ink-mute 5.2, amber-ink 4.8 and `styles.css` teal 4.6 pass; `pages.css` teal `#1f8a7a` is 3.75 and amber 2.4 do not, so keep those off small text on cream. On basalt, fog (12.2), river-tolt (8.6) and amber (5.7) pass. Faded text on basalt stays at or above fog 0.62 (5.6, and 4.8 on `--basalt-lift`) and river 0.8 (6.1, and 5.0 on `--basalt-lift`).
+2. Text over a scene photograph is measured against the rendered photo, not the section token. On cream photo bands use ink for prose and `#0a463d` for eyebrows and emphasis; on dark photo bands use fog or river-tolt at full strength, or give the card the `rgba(22, 31, 33, .74)` ground with a 7px blur. Never put `.faq-section`'s cream wash over a `.section-dark` band.
+3. Keyboard focus is visible (`:focus-visible` on FAQ summaries and route cards); never remove an outline without replacing it.
+4. Every image has width and height (no layout shift) and alt text, or empty alt when decorative.
+5. Reduced motion is respected everywhere.
 
 ## Avoid
 
