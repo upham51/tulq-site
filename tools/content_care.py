@@ -66,6 +66,11 @@ def _also(intro: str) -> str:
 
 def pillar_home_health() -> Page:
     qa = [
+        ("Can a home health agency outsource after-hours nurse triage?",
+         "<p>Yes. A licensed RN takes the first call, works through a protocol, and "
+         "calls your on-call clinician only when the protocol says to. The agency stays "
+         "accountable: for services provided under arrangement, 42 CFR &sect; 484.105(e) "
+         "says it must maintain overall responsibility.</p>"),
         ("Do you replace our on-call nurse or sit in front of them?",
          "<p>In front of them. TULQ takes first call, resolves what the protocol allows "
          "a nurse to resolve, and escalates to your on-call clinician when the "
@@ -120,7 +125,21 @@ def pillar_home_health() -> Page:
         ),
     )
 
-    page.body = f"""    <p>Every home health agency solves after-hours the same way at first: a rotation.
+    page.body = f"""    <div class="callout callout--teal">
+      <div class="callout-head">The short answer</div>
+      <p>Yes, a home health agency can use an outside nurse triage service for
+      after-hours calls. A licensed RN takes the first call, works through a
+      protocol, and calls your on-call clinician only when the protocol says to. A
+      basic answering service takes a message; a triage nurse assesses the caller.</p>
+      <p>Your agency stays accountable. For services provided under arrangement,
+      Medicare says it <a href="https://www.ecfr.gov/current/title-42/section-484.105">must
+      maintain overall responsibility (42 CFR &sect;&nbsp;484.105(e))</a>. Put
+      escalation rules and documentation in the contract.</p>
+      <p>TULQ is building this service for home health agencies. We are pre-launch and
+      have not yet taken a call.</p>
+    </div>
+
+    <p>Every home health agency solves after-hours the same way at first: a rotation.
     Clinicians take call in turn, carry the phone, and answer whatever comes in. It
     works until it doesn't, and what breaks it is rarely a single dramatic night.</p>
 
@@ -293,6 +312,8 @@ def pillar_home_health() -> Page:
     {sources_block([
         ("CMS, expanded Home Health Value-Based Purchasing (HHVBP) model.",
              "https://www.cms.gov/priorities/innovation/innovation-models/expanded-home-health-value-based-purchasing-model"),
+        ("42 CFR &sect; 484.105(e), home health services under arrangement.",
+             "https://www.ecfr.gov/current/title-42/section-484.105"),
         ("CMS, Home Health Quality Reporting Program and OASIS requirements.",
              "https://www.cms.gov/medicare/quality/home-health"),
         ("American Academy of Ambulatory Care Nursing, <em>Scope and Standards of Practice for Professional Telehealth Nursing</em>.",
