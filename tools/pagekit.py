@@ -72,6 +72,7 @@ TRIBAL = Site(
             ("IHS Areas", "/areas/"),
             ("Contracting officers", "/for/contracting-officers"),
             ("Buy Indian Act", "/buy-indian-act"),
+            ("Compare vendors", "/compare/nurse-triage-for-tribal-health"),
         )),
         ("Company", (
             ("The line", "/#how"),

@@ -930,6 +930,10 @@ def resources_index() -> Page:
          "/for/contracting-officers"),
     ])}
 
+    <p>Weighing more than one vendor? <a href="/compare/nurse-triage-for-tribal-health">Compare
+    nurse triage companies for tribal health</a>, including when to pick someone
+    other than us.</p>
+
     <h2>Clinical practice</h2>
 
     {card_grid([
